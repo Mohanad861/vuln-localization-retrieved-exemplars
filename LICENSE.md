@@ -1,0 +1,3 @@
+The scripts, configurations, results, predictions and documentation of this package are released under the CC-BY-4.0 licence.
+
+Third-party material: the data files contain functions and line annotations derived from the Big-Vul dataset (Fan et al., 'A C/C++ Code Vulnerability Dataset with Code Changes and CVE Summaries', MSR 2020; https://github.com/ZeoVan/MSR_20_Code_Vulnerability_CSV_Dataset), which is distributed under the MIT licence. The licence and attribution of the original dataset remain valid for these derived files, and the code snippets originate from open-source projects that keep their own licences. Please cite Big-Vul when reusing the data.
