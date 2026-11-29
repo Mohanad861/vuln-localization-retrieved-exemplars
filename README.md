@@ -1,5 +1,5 @@
 <!-- release v1.0.0 -->
-Archive DOI: https://doi.org/10.5281/zenodo.1234567
+Archive DOI: https://zenodo.org/records/24446729
 
 Code repository: https://github.com/yourname/yourrepo
 
