@@ -1,5 +1,5 @@
 <!-- release v1.0.0 -->
-Archive DOI: https://zenodo.org/records/24446729
+Archive DOI: https://zenodo.org/records/24686406
 
 Code repository: https://github.com/mohanad861/vuln-localization-retrieved-exemplars
 
