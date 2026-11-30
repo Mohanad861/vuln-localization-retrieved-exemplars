@@ -1,7 +1,7 @@
 <!-- release v1.0.0 -->
-Archive DOI: https://zenodo.org/records/24686406
+Archive DOI: https://doi.org/10.5281/zenodo.24686406
 
-Code repository: https://github.com/mohanad861/vuln-localization-retrieved-exemplars
+Code repository: https://github.com/Mohanad861/vuln-localization-retrieved-exemplars
 
 # Reproduction package: retrieved exemplars for line-level vulnerability localization
 IJIES Paper ID 20267279 (revised version).

@@ -1,0 +1,8 @@
+{
+ "sha256": "6cdcb51808af83f0889d28127eabfd9401472ba448f1070e7a4f0ef591ca2d73",
+ "embedder": "sentence-transformers:sentence-transformers/all-MiniLM-L6-v2",
+ "n": {
+  "train": 7806,
+  "test": 1910
+ }
+}

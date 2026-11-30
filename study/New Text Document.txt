@@ -1,0 +1,2 @@
+﻿cd F:\release_tools
+python make_release.py --work "F:\phd_project\study2\full" --code "F:\New Results\study" --base "F:\New Results\study\repro" --out "F:\release\repro_v1_0_0" --authors "Najm, Abdulwahd Mohanad; Minaei-Bidgoli, Behrouz" --license CC-BY-4.0 --version v1.0.0 --doi "10.5281/zenodo.24446729" --github "https://github.com/Mohanad861/vuln-localization-retrieved-exemplars"

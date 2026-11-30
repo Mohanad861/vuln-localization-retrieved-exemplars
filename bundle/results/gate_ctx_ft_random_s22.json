@@ -1,0 +1,71 @@
+{
+ "tag": "ft_random_s22",
+ "B": 10000,
+ "point": {
+  "auc_null": 0.9911203092020504,
+  "auc_retrieved": 0.9903939036758861,
+  "auc_oracle": 0.9900019188070502,
+  "tpr_null": 0.9424083769633508,
+  "tpr_retrieved": 0.9455497382198953,
+  "tpr_planted": 0.9403141361256544,
+  "tpr_oracle": 0.9445026178010472,
+  "fpr_null": 0.016753926701570682,
+  "fpr_retrieved": 0.024083769633507852,
+  "fpr_oracle": 0.025130890052356022,
+  "ms_null": 9.242539267015706,
+  "ms_retrieved": 10.58390052356021,
+  "ms_planted": 10.216492146596858,
+  "ms_oracle": 10.624083769633508,
+  "tpr_ch_retrieved": 0.951530612244898,
+  "tpr_ch_oracle": 0.9489795918367347,
+  "fpr_ch_retrieved": 0.03350515463917526,
+  "fpr_ch_oracle": 0.03608247422680412
+ },
+ "contrasts": {
+  "AUC oracle - retrieved": [
+   -0.0003919848688358485,
+   -0.0008454727930528677,
+   -1.2761641510786299e-05
+  ],
+  "AUC oracle - no exemplar": [
+   -0.0011183903950001683,
+   -0.0033264260834154373,
+   0.0011766912187328364
+  ],
+  "detection planted - retrieved (points)": [
+   -0.005235602094240899,
+   -0.010752688172043001,
+   0.0
+  ],
+  "detection planted - no exemplar (points)": [
+   -0.0020942408376963817,
+   -0.009356725146198789,
+   0.005214036739332477
+  ],
+  "detection oracle - retrieved (points)": [
+   -0.0010471204188481353,
+   -0.003601548792593931,
+   0.0
+  ],
+  "false-alarm rate oracle - retrieved (points)": [
+   0.00104712041884817,
+   0.0,
+   0.003460207612456745
+  ],
+  "detection oracle - retrieved, only queries whose block changed (points)": [
+   -0.0025510204081632404,
+   -0.008902077151335286,
+   0.0
+  ],
+  "false-alarm rate oracle - retrieved, only clean queries whose block changed (points)": [
+   0.0025773195876288638,
+   0.0,
+   0.008475176453641896
+  ],
+  "mean score planted - retrieved": [
+   -0.36740837696335227,
+   -0.4973363759080499,
+   -0.24760986442262647
+  ]
+ }
+}

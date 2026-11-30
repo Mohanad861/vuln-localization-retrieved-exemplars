@@ -1,0 +1,7 @@
+Columns to fill (one value per row):
+ gold_is_vulnerable_statement : Y = at least one gold line is itself a defective/unsafe statement; P = gold lines are only part of the fix (surrounding, declarations, braces, renamed variables); N = gold lines are unrelated to the weakness; U = cannot tell
+ fix_only_context            : Y/N  - are some gold lines only the 'scaffolding' of the patch (e.g. a new variable declaration, a changed signature) rather than the flaw
+ other_vulnerable_lines_missing : Y/N  - does the function contain other plausible vulnerable statements that are NOT in the gold lines
+ prediction_acceptable       : Y = the model's lines are an acceptable localisation of the weakness even if not identical to gold; N = not acceptable; U
+ comments_hint_label         : Y/N  - does a comment in the code reveal the weakness or the fix
+Rate each row from the code and lines alone, without looking at the model's category (stratum) column.

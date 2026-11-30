@@ -1,0 +1,60 @@
+python 3.11.9 Windows-10-10.0.26200-SP0
+  numpy: 2.2.6
+  sklearn: 1.6.0
+  torch: 2.6.0+cu124
+  transformers: 4.57.1
+  peft: 0.17.1
+  sentence_transformers: 5.7.0
+  faiss: MISSING (ModuleNotFoundError)
+  bitsandbytes: 0.50.2
+  llamafactory: 0.9.5.dev0
+  cuda: True NVIDIA GeForce RTX 3080 Ti Laptop GPU
+DATA_DIR    F:\phd_project\study2\full\data
+SCORES_DIR  F:\phd_project\study2\full\results\scores_multi
+RUNS_DIR    F:\phd_project\study2\full\runs
+OUT         F:\phd_project\study2\full\results\smartrag
+  data/meta_test.json: ok
+  data/meta_train.json: ok
+  data/test_base_null.json: ok
+  data/train_base_null.json: ok
+  data/train_base_retrieved.json: ok
+  data/train_base_random.json: ok
+  data/gate_ids.json: ok
+  data/gatec_ids.json: ok
+  data/gate_retrieved.json: ok
+  data/gatec_retrieved.json: ok
+  data/gate_random.json: ok
+  data/gate_flipped.json: ok
+  data/gate_oracle.json: ok
+  data/dataset_info.json: ok
+  study folder/config.py: ok
+  study folder/common.py: ok
+  study folder/step2_run_experiments.py: ok
+  study folder/gate_scores.py: ok
+  study folder/gate_multi.py: ok
+  study folder/gate_study3.py: ok
+score tags in scores_multi: 20
+  cl7b: ['flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul']
+  dsc67: ['flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul']
+  ft_null_s11: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'oracle_clean', 'oracle_vul', 'planted_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_random_clean', 'unannotated_random_vul', 'unannotated_vul']
+  ft_null_s22: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'oracle_clean', 'oracle_vul', 'planted_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_random_clean', 'unannotated_random_vul', 'unannotated_vul']
+  ft_null_s33: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'oracle_clean', 'oracle_vul', 'planted_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_random_clean', 'unannotated_random_vul', 'unannotated_vul']
+  ft_random_s11: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'oracle_clean', 'oracle_vul', 'planted_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_random_clean', 'unannotated_random_vul', 'unannotated_vul']
+  ft_random_s22: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'oracle_clean', 'oracle_vul', 'planted_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_random_clean', 'unannotated_random_vul', 'unannotated_vul']
+  ft_random_s33: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'oracle_clean', 'oracle_vul', 'planted_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_random_clean', 'unannotated_random_vul', 'unannotated_vul']
+  ft_retrieved_s11: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'oracle_clean', 'oracle_vul', 'planted_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_random_clean', 'unannotated_random_vul', 'unannotated_vul']
+  ft_retrieved_s22: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'oracle_clean', 'oracle_vul', 'planted_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_random_clean', 'unannotated_random_vul', 'unannotated_vul']
+  ft_retrieved_s33: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'oracle_clean', 'oracle_vul', 'planted_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_random_clean', 'unannotated_random_vul', 'unannotated_vul']
+  phi35: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_vul']
+  phi35_pno: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_vul']
+  q14b: ['flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul']
+  q15b: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_vul']
+  q3b_chat: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_vul']
+  q3b_lf: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_random_clean', 'unannotated_random_vul', 'unannotated_vul']
+  q3b_lf_code3: ['flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul']
+  q3b_lf_unix3: ['flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul']
+  q7b: ['filler_clean', 'filler_vul', 'flipped_clean', 'flipped_vul', 'null_clean', 'null_vul', 'random_clean', 'random_vul', 'retrieved_clean', 'retrieved_vul', 'unannotated_clean', 'unannotated_vul']
+trained adapters (runs/<name>/adapter): ['adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter', 'adapter']
+test n= 1910 train n= 7806
+test CVE years: [(0, 167), (2006, 4), (2007, 1), (2009, 4), (2010, 15), (2011, 334), (2012, 114), (2013, 198), (2014, 162), (2015, 128), (2016, 273), (2017, 276), (2018, 139), (2019, 95)]
+train CVE years: [(0, 700), (2000, 1), (2006, 4), (2007, 5), (2008, 6), (2009, 32), (2010, 109), (2011, 645), (2012, 572), (2013, 749), (2014, 386), (2015, 748), (2016, 1479), (2017, 974), (2018, 1028), (2019, 368)]

@@ -1,0 +1,464 @@
+{
+ "x_iv_remove__retrieved_s11": {
+  "done": true,
+  "predict_sec": 1813,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s11",
+  "test": "test_base_null"
+ },
+ "x_iv_relabel__retrieved_s11": {
+  "done": true,
+  "predict_sec": 2439,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s11",
+  "test": "test_iv_relabel"
+ },
+ "x_iv_wronglines__retrieved_s11": {
+  "done": true,
+  "predict_sec": 2645,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s11",
+  "test": "test_iv_wronglines"
+ },
+ "x_iv_oracle__retrieved_s11": {
+  "done": true,
+  "predict_sec": 2470,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s11",
+  "test": "test_iv_oracle"
+ },
+ "x_cross_strip_to_orig__comments_s11": {
+  "done": true,
+  "predict_sec": 1823,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "comments_s11",
+  "test": "test_base_null"
+ },
+ "x_cross_orig_to_strip__null_s11": {
+  "done": true,
+  "predict_sec": 1588,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "null_s11",
+  "test": "test_comments_null"
+ },
+ "x_iv_remove__retrieved_s22": {
+  "done": true,
+  "predict_sec": 1699,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s22",
+  "test": "test_base_null"
+ },
+ "x_iv_relabel__retrieved_s22": {
+  "done": true,
+  "predict_sec": 2231,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s22",
+  "test": "test_iv_relabel"
+ },
+ "x_iv_wronglines__retrieved_s22": {
+  "done": true,
+  "predict_sec": 2347,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s22",
+  "test": "test_iv_wronglines"
+ },
+ "x_iv_oracle__retrieved_s22": {
+  "done": true,
+  "predict_sec": 2511,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s22",
+  "test": "test_iv_oracle"
+ },
+ "x_cross_strip_to_orig__comments_s22": {
+  "done": true,
+  "predict_sec": 1560,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "comments_s22",
+  "test": "test_base_null"
+ },
+ "x_cross_orig_to_strip__null_s22": {
+  "done": true,
+  "predict_sec": 1886,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "null_s22",
+  "test": "test_comments_null"
+ },
+ "x_iv_remove__retrieved_s33": {
+  "done": true,
+  "predict_sec": 1713,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s33",
+  "test": "test_base_null"
+ },
+ "x_iv_relabel__retrieved_s33": {
+  "done": true,
+  "predict_sec": 2206,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s33",
+  "test": "test_iv_relabel"
+ },
+ "x_iv_wronglines__retrieved_s33": {
+  "done": true,
+  "predict_sec": 2338,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s33",
+  "test": "test_iv_wronglines"
+ },
+ "x_iv_oracle__retrieved_s33": {
+  "done": true,
+  "predict_sec": 2548,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s33",
+  "test": "test_iv_oracle"
+ },
+ "x_cross_strip_to_orig__comments_s33": {
+  "done": true,
+  "predict_sec": 1664,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "comments_s33",
+  "test": "test_base_null"
+ },
+ "x_cross_orig_to_strip__null_s33": {
+  "done": true,
+  "predict_sec": 1705,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "null_s33",
+  "test": "test_comments_null"
+ },
+ "x_untuned__retrieved": {
+  "done": true,
+  "predict_sec": 1683,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": null,
+  "test": "test_base_retrieved"
+ },
+ "x_untuned__oracle": {
+  "done": true,
+  "predict_sec": 1987,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": null,
+  "test": "test_iv_oracle"
+ },
+ "x_iv_random__retrieved_s11": {
+  "done": true,
+  "predict_sec": 1909,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s11",
+  "test": "test_base_random"
+ },
+ "x_iv_unannot__retrieved_s11": {
+  "done": true,
+  "predict_sec": 2281,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s11",
+  "test": "test_base_unannotated"
+ },
+ "x_iv_random__retrieved_s22": {
+  "done": true,
+  "predict_sec": 1965,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s22",
+  "test": "test_base_random"
+ },
+ "x_iv_unannot__retrieved_s22": {
+  "done": true,
+  "predict_sec": 2280,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s22",
+  "test": "test_base_unannotated"
+ },
+ "x_iv_random__retrieved_s33": {
+  "done": true,
+  "predict_sec": 1947,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s33",
+  "test": "test_base_random"
+ },
+ "x_iv_unannot__retrieved_s33": {
+  "done": true,
+  "predict_sec": 2333,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "retrieved_s33",
+  "test": "test_base_unannotated"
+ },
+ "x_nulladapter_retrieved__null_s11": {
+  "done": true,
+  "predict_sec": 4064,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "null_s11",
+  "test": "test_base_retrieved"
+ },
+ "x_nulladapter_oracle__null_s11": {
+  "done": true,
+  "predict_sec": 3220,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "null_s11",
+  "test": "test_iv_oracle"
+ },
+ "x_nulladapter_retrieved__null_s22": {
+  "done": true,
+  "predict_sec": 3940,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "null_s22",
+  "test": "test_base_retrieved"
+ },
+ "x_nulladapter_oracle__null_s22": {
+  "done": true,
+  "predict_sec": 3182,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "null_s22",
+  "test": "test_iv_oracle"
+ },
+ "x_nulladapter_retrieved__null_s33": {
+  "done": true,
+  "predict_sec": 4096,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "null_s33",
+  "test": "test_base_retrieved"
+ },
+ "x_nulladapter_oracle__null_s33": {
+  "done": true,
+  "predict_sec": 3096,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": "null_s33",
+  "test": "test_iv_oracle"
+ },
+ "x_untuned__random": {
+  "done": true,
+  "predict_sec": 719,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  },
+  "adapter_run": null,
+  "test": "test_base_random"
+ },
+ "null_s44": {
+  "done": true,
+  "train_sec": 0,
+  "predict_sec": 0,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  }
+ },
+ "retrieved_s44": {
+  "done": true,
+  "train_sec": 0,
+  "predict_sec": 0,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  }
+ },
+ "random_s44": {
+  "done": true,
+  "train_sec": 0,
+  "predict_sec": 0,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  }
+ },
+ "null_s55": {
+  "done": true,
+  "train_sec": 28247,
+  "predict_sec": 1802,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  }
+ },
+ "retrieved_s55": {
+  "done": true,
+  "train_sec": 44798,
+  "predict_sec": 2335,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  }
+ },
+ "random_s55": {
+  "done": true,
+  "train_sec": 52319,
+  "predict_sec": 2052,
+  "audit": {
+   "n": 1910,
+   "prompt_mismatch": 0,
+   "label_mismatch": 0,
+   "system_instruction_missing": 0
+  }
+ }
+}

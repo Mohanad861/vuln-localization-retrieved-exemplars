@@ -2,12 +2,12 @@ cff-version: 1.2.0
 message: "If you use this package, please cite it as below."
 title: "Reproduction package: retrieved exemplars for line-level vulnerability localization"
 version: v1.0.0
-date-released: 2026-11-22
+date-released: 2026-11-29
 license: CC-BY-4.0
 authors:
   - family-names: Najm
     given-names: Abdulwahd Mohanad
   - family-names: Minaei-Bidgoli
     given-names: Behrouz
-doi: 10.5281/zenodo.1234567
-repository-code: https://github.com/yourname/yourrepo
+doi: 10.5281/zenodo.24686406
+repository-code: https://github.com/Mohanad861/vuln-localization-retrieved-exemplars

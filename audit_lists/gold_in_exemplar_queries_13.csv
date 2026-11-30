@@ -1,0 +1,14 @@
+test_id,exemplar_id,cosine_similarity,n_gold_lines,exemplar_vulnerable,exact_match_null_mean,exact_match_retrieved_mean
+test_p947,train_p2844,0.87,1,1,1.0,1.0
+test_p848,train_p842,0.79,1,1,1.0,1.0
+test_p337,train_p1404,0.994,1,1,1.0,1.0
+test_p801,train_p3666,0.793,1,1,1.0,1.0
+test_p615,train_n2600,0.923,4,0,1.0,1.0
+test_p262,train_p3807,0.864,1,1,1.0,1.0
+test_p677,train_p1781,0.939,2,1,1.0,1.0
+test_p65,train_p3107,0.818,1,1,1.0,1.0
+test_p317,train_n373,0.782,1,0,1.0,1.0
+test_p950,train_p3799,0.847,1,1,1.0,1.0
+test_p882,train_n3037,0.571,1,0,0.33,0.67
+test_p79,train_p1377,0.902,1,1,1.0,1.0
+test_p557,train_n2600,0.728,5,0,1.0,1.0

@@ -1,0 +1,372 @@
+[INFO|2026-10-28 01:31:20] llamafactory.hparams.parser:674 >> Process rank: 0, world size: 1, device: cuda:0, distributed training: False, compute dtype: torch.bfloat16
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:20,983 >> loading file vocab.json from cache at C:\Users\USER\.cache\huggingface\hub\models--Qwen--Qwen2.5-Coder-3B-Instruct\snapshots\488639f1ff808d1d3d0ba301aef8c11461451ec5\vocab.json
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:20,984 >> loading file merges.txt from cache at C:\Users\USER\.cache\huggingface\hub\models--Qwen--Qwen2.5-Coder-3B-Instruct\snapshots\488639f1ff808d1d3d0ba301aef8c11461451ec5\merges.txt
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:20,984 >> loading file tokenizer.json from cache at C:\Users\USER\.cache\huggingface\hub\models--Qwen--Qwen2.5-Coder-3B-Instruct\snapshots\488639f1ff808d1d3d0ba301aef8c11461451ec5\tokenizer.json
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:20,984 >> loading file added_tokens.json from cache at None
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:20,984 >> loading file special_tokens_map.json from cache at None
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:20,984 >> loading file tokenizer_config.json from cache at C:\Users\USER\.cache\huggingface\hub\models--Qwen--Qwen2.5-Coder-3B-Instruct\snapshots\488639f1ff808d1d3d0ba301aef8c11461451ec5\tokenizer_config.json
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:20,984 >> loading file chat_template.jinja from cache at None
+[INFO|tokenization_utils_base.py:2364] 2026-10-28 01:31:21,186 >> Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+[INFO|configuration_utils.py:765] 2026-10-28 01:31:23,081 >> loading configuration file config.json from cache at C:\Users\USER\.cache\huggingface\hub\models--Qwen--Qwen2.5-Coder-3B-Instruct\snapshots\488639f1ff808d1d3d0ba301aef8c11461451ec5\config.json
+[INFO|configuration_utils.py:839] 2026-10-28 01:31:23,084 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 11008,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 36,
+  "model_type": "qwen2",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 2,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 1000000.0,
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "4.57.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:23,605 >> loading file vocab.json from cache at C:\Users\USER\.cache\huggingface\hub\models--Qwen--Qwen2.5-Coder-3B-Instruct\snapshots\488639f1ff808d1d3d0ba301aef8c11461451ec5\vocab.json
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:23,605 >> loading file merges.txt from cache at C:\Users\USER\.cache\huggingface\hub\models--Qwen--Qwen2.5-Coder-3B-Instruct\snapshots\488639f1ff808d1d3d0ba301aef8c11461451ec5\merges.txt
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:23,605 >> loading file tokenizer.json from cache at C:\Users\USER\.cache\huggingface\hub\models--Qwen--Qwen2.5-Coder-3B-Instruct\snapshots\488639f1ff808d1d3d0ba301aef8c11461451ec5\tokenizer.json
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:23,605 >> loading file added_tokens.json from cache at None
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:23,605 >> loading file special_tokens_map.json from cache at None
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:23,605 >> loading file tokenizer_config.json from cache at C:\Users\USER\.cache\huggingface\hub\models--Qwen--Qwen2.5-Coder-3B-Instruct\snapshots\488639f1ff808d1d3d0ba301aef8c11461451ec5\tokenizer_config.json
+[INFO|tokenization_utils_base.py:2095] 2026-10-28 01:31:23,605 >> loading file chat_template.jinja from cache at None
+[INFO|tokenization_utils_base.py:2364] 2026-10-28 01:31:23,805 >> Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+[INFO|2026-10-28 01:31:23] llamafactory.data.loader:143 >> Loading dataset gate_flipped.json...
+Setting num_proc from 16 back to 1 for the train split to disable multiprocessing as it only contains one shard.
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 955 examples [00:00, 12795.64 examples/s]
+
+Converting format of dataset (num_proc=16):   0%|          | 0/955 [00:00<?, ? examples/s]
+Converting format of dataset (num_proc=16):   6%|▌         | 59/955 [00:15<03:48,  3.91 examples/s]
+Converting format of dataset (num_proc=16):  25%|██▍       | 238/955 [00:15<00:35, 20.25 examples/s]
+Converting format of dataset (num_proc=16):  37%|███▋      | 358/955 [00:15<00:16, 35.18 examples/s]
+Converting format of dataset (num_proc=16):  56%|█████▌    | 537/955 [00:15<00:06, 66.53 examples/s]
+Converting format of dataset (num_proc=16): 100%|██████████| 955/955 [00:18<00:00, 52.33 examples/s]
+
+Running tokenizer on dataset (num_proc=16):   0%|          | 0/955 [00:00<?, ? examples/s]
+Running tokenizer on dataset (num_proc=16):   6%|▋         | 60/955 [00:13<03:25,  4.35 examples/s]
+Running tokenizer on dataset (num_proc=16):  13%|█▎        | 120/955 [00:14<01:20, 10.31 examples/s]
+Running tokenizer on dataset (num_proc=16):  25%|██▌       | 240/955 [00:14<00:27, 26.42 examples/s]
+Running tokenizer on dataset (num_proc=16):  31%|███▏      | 300/955 [00:14<00:18, 36.34 examples/s]
+Running tokenizer on dataset (num_proc=16):  38%|███▊      | 360/955 [00:14<00:11, 50.56 examples/s]
+Running tokenizer on dataset (num_proc=16):  44%|████▍     | 420/955 [00:14<00:07, 69.90 examples/s]
+Running tokenizer on dataset (num_proc=16):  50%|█████     | 480/955 [00:15<00:05, 86.56 examples/s]
+Running tokenizer on dataset (num_proc=16):  57%|█████▋    | 540/955 [00:15<00:03, 113.09 examples/s]
+Running tokenizer on dataset (num_proc=16):  63%|██████▎   | 600/955 [00:15<00:02, 140.72 examples/s]
+Running tokenizer on dataset (num_proc=16):  75%|███████▌  | 719/955 [00:15<00:01, 217.65 examples/s]
+Running tokenizer on dataset (num_proc=16):  88%|████████▊ | 837/955 [00:15<00:00, 321.04 examples/s]
+Running tokenizer on dataset (num_proc=16): 100%|██████████| 955/955 [00:15<00:00, 429.64 examples/s]
+Running tokenizer on dataset (num_proc=16): 100%|██████████| 955/955 [00:17<00:00, 54.44 examples/s] 
+[INFO|configuration_utils.py:765] 2026-10-28 01:32:01,397 >> loading configuration file config.json from cache at C:\Users\USER\.cache\huggingface\hub\models--Qwen--Qwen2.5-Coder-3B-Instruct\snapshots\488639f1ff808d1d3d0ba301aef8c11461451ec5\config.json
+[INFO|configuration_utils.py:839] 2026-10-28 01:32:01,399 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 11008,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 36,
+  "model_type": "qwen2",
+  "num_attention_heads": 16,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 2,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 1000000.0,
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "4.57.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+eval example:
+input_ids:
+[27, 91, 8948, 91, 397, 2610, 525, 264, 10950, 17847, 429, 8609, 13402, 24523, 19563, 5128, 304, 279, 1196, 1946, 6119, 43065, 13, 362, 2266, 504, 264, 6540, 2331, 1231, 387, 3897, 26, 990, 432, 1172, 421, 432, 8609, 624, 785, 2550, 1265, 387, 279, 19563, 5128, 1172, 11, 369, 3110, 25, 715, 63, 40, 1730, 4763, 33004, 304, 279, 2701, 5128, 510, 27, 1782, 19563, 356, 1027, 5128, 53722, 2679, 279, 2038, 43065, 702, 902, 33004, 11, 4226, 6896, 25, 1565, 2753, 51127, 304, 279, 2038, 0, 3989, 151645, 27, 91, 872, 91, 397, 9885, 279, 19563, 5128, 2661, 419, 2266, 504, 279, 6540, 2331, 382, 2, 1972, 1447, 34402, 2038, 504, 279, 6540, 2331, 320, 5278, 2383, 25, 19563, 568, 11445, 19563, 5128, 510, 8961, 320, 4670, 8, 341, 197, 197, 1057, 311, 5648, 1196, 1933, 8600, 1765, 282, 6479, 10829, 24, 438, 481, 8264, 91263, 10829, 24, 735, 9432, 729, 510, 1978, 775, 542, 528, 4938, 907, 25713, 6163, 1034, 353, 1192, 11, 775, 542, 528, 4347, 11, 526, 2713, 340, 515, 197, 93038, 528, 2112, 401, 17430, 534, 9818, 4866, 46748, 4866, 1106, 8961, 320, 4670, 8, 341, 2722, 46240, 33834, 510, 197, 40668, 1421, 1034, 405, 69, 6479, 280, 2722, 46240, 8481, 510, 197, 197, 1057, 311, 5648, 1196, 1933, 8600, 1765, 282, 6479, 10829, 24, 438, 481, 8264, 91263, 10829, 24, 735, 197, 743, 1781, 3626, 1293, 1293, 8, 3176, 2604, 481, 10586, 9875, 8996, 8, 341, 298, 11262, 284, 481, 6760, 3763, 46060, 280, 298, 3388, 280, 197, 197, 532, 197, 17661, 405, 69, 6479, 284, 4347, 280, 197, 11262, 284, 1034, 405, 69, 6479, 280, 197, 2023, 346, 92951, 20344, 6659, 12511, 543, 197, 3388, 280, 11940, 510, 197, 11262, 284, 481, 35191, 280, 197, 532, 17430, 534, 19465, 4866, 46748, 4866, 1106, 853, 2112, 280, 3733, 2, 2078, 43065, 311, 24085, 320, 15855, 982, 1004, 1034, 55540, 2019, 2891, 6163, 1034, 353, 1192, 11, 2036, 2256, 7113, 353, 16892, 340, 515, 743, 320, 14282, 33660, 1192, 405, 69, 7302, 609, 434, 22808, 17475, 5929, 197, 853, 280, 743, 1505, 50, 12766, 12173, 4866, 46748, 4866, 3997, 72, 7302, 1171, 197, 853, 280, 8810, 70, 13564, 9818, 2099, 7198, 907, 70, 1023, 317, 197, 563, 1192, 55540, 2019, 2891, 4866, 11, 7898, 317, 8810, 70, 13564, 19465, 2099, 7198, 907, 70, 1023, 317, 630, 151645, 27, 91, 77091, 91, 397]
+inputs:
+<|system|>
+You are a helpful assistant that helps developers locate vulnerable lines in the user input Code snippet. A context from a knowledge base may be provided; use it only if it helps.
+The output should be the vulnerable lines only, for example: 
+`I found security vulnerability in the following lines:
+<the vulnerable C++ lines>`
+If the code snippet has no vulnerability, answer exactly: `No vulnerabilities in the code!`
+<|im_end|><|user|>
+Find the vulnerable lines given this context from the knowledge base.
+
+#Context:
+
+Similar code from the knowledge base (known label: vulnerable). Its vulnerable lines:
+	switch (orig) {
+		/* to avoid userland mistaking f_pos=-9 as -EBADF=-9 */
+Full function:
+static loff_t memory_lseek(struct file *file, loff_t offset, int orig)
+{
+	loff_t ret;
+
+	inode_lock(file_inode(file));
+	switch (orig) {
+	case SEEK_CUR:
+		offset += file->f_pos;
+	case SEEK_SET:
+		/* to avoid userland mistaking f_pos=-9 as -EBADF=-9 */
+		if ((unsigned long long)offset >= -MAX_ERRNO) {
+			ret = -EOVERFLOW;
+			break;
+		}
+		file->f_pos = offset;
+		ret = file->f_pos;
+		force_successful_syscall_return();
+		break;
+	default:
+		ret = -EINVAL;
+	}
+	inode_unlock(file_inode(file));
+	return ret;
+}
+
+
+#Code snippet to inspect (CPP):
+void file_sb_list_add(struct file *file, struct super_block *sb)
+{
+	if (likely(!(file->f_mode & FMODE_WRITE)))
+		return;
+	if (!S_ISREG(file_inode(file)->i_mode))
+		return;
+	lg_local_lock(&files_lglock);
+	__file_sb_list_add(file, sb);
+	lg_local_unlock(&files_lglock);
+}
+
+<|im_end|><|assistant|>
+
+label_ids:
+[40, 1730, 4763, 33004, 304, 279, 2701, 5128, 510, 515, 743, 320, 14282, 33660, 1192, 405, 69, 7302, 609, 434, 22808, 17475, 5929, 197, 853, 280, 743, 1505, 50, 12766, 12173, 4866, 46748, 4866, 3997, 72, 7302, 1171, 197, 853, 280, 8810, 70, 13564, 9818, 2099, 7198, 907, 70, 1023, 317, 197, 563, 1192, 55540, 2019, 2891, 4866, 11, 7898, 317, 8810, 70, 13564, 19465, 2099, 7198, 907, 70, 1023, 317, 92, 151645]
+labels:
+I found security vulnerability in the following lines:
+{
+	if (likely(!(file->f_mode & FMODE_WRITE)))
+		return;
+	if (!S_ISREG(file_inode(file)->i_mode))
+		return;
+	lg_local_lock(&files_lglock);
+	__file_sb_list_add(file, sb);
+	lg_local_unlock(&files_lglock);
+}<|im_end|>
+[INFO|2026-10-28 01:32:01] llamafactory.model.model_utils.kv_cache:143 >> KV cache is enabled for faster generation.
+[WARNING|logging.py:328] 2026-10-28 01:32:01,665 >> `torch_dtype` is deprecated! Use `dtype` instead!
+[INFO|modeling_utils.py:1172] 2026-10-28 01:32:01,666 >> loading weights file model.safetensors from cache at C:\Users\USER\.cache\huggingface\hub\models--Qwen--Qwen2.5-Coder-3B-Instruct\snapshots\488639f1ff808d1d3d0ba301aef8c11461451ec5\model.safetensors.index.json
+[INFO|modeling_utils.py:1243] 2026-10-28 01:32:01,667 >> Will use dtype=torch.bfloat16 as defined in model's config object
+[INFO|modeling_utils.py:2341] 2026-10-28 01:32:01,667 >> Instantiating Qwen2ForCausalLM model under default dtype torch.bfloat16.
+[INFO|configuration_utils.py:986] 2026-10-28 01:32:01,668 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645
+}
+
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.31s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.24s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.40s/it]
+[INFO|configuration_utils.py:941] 2026-10-28 01:32:04,766 >> loading configuration file generation_config.json from cache at C:\Users\USER\.cache\huggingface\hub\models--Qwen--Qwen2.5-Coder-3B-Instruct\snapshots\488639f1ff808d1d3d0ba301aef8c11461451ec5\generation_config.json
+[INFO|configuration_utils.py:986] 2026-10-28 01:32:04,766 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.05,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+
+[INFO|dynamic_module_utils.py:423] 2026-10-28 01:32:04,979 >> Could not locate the custom_generate/generate.py inside Qwen/Qwen2.5-Coder-3B-Instruct.
+[INFO|2026-10-28 01:32:04] llamafactory.model.model_utils.attention:143 >> Using torch SDPA for faster training and inference.
+[INFO|2026-10-28 01:32:04] llamafactory.model.loader:143 >> all params: 3,085,938,688
+[WARNING|trainer.py:906] 2026-10-28 01:32:04,994 >> The model is already on multiple devices. Skipping the move to device specified in `args`.
+[INFO|trainer.py:749] 2026-10-28 01:32:04,996 >> Using auto half precision backend
+[WARNING|2026-10-28 01:32:04] llamafactory.train.sft.workflow:154 >> Batch generation can be very slow. Consider using `scripts/vllm_infer.py` instead.
+[INFO|trainer.py:4643] 2026-10-28 01:32:05,011 >> 
+***** Running Prediction *****
+[INFO|trainer.py:4645] 2026-10-28 01:32:05,011 >>   Num examples = 955
+[INFO|trainer.py:4648] 2026-10-28 01:32:05,011 >>   Batch size = 16
+[WARNING|logging.py:328] 2026-10-28 01:32:05,039 >> The following generation flags are not valid and may be ignored: ['temperature', 'top_p'].
+[INFO|logging.py:343] 2026-10-28 01:32:05,039 >> - `temperature`: `do_sample` is set to `False`. However, `temperature` is set to `0.95` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+- `top_p`: `do_sample` is set to `False`. However, `top_p` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+If you're using a pretrained model, note that some of these attributes may be set through the model's `generation_config.json` file.
+
+  0%|          | 0/60 [00:00<?, ?it/s]
+  3%|▎         | 2/60 [00:04<02:24,  2.49s/it]
+  5%|▌         | 3/60 [00:11<03:57,  4.16s/it]
+  7%|▋         | 4/60 [00:23<06:46,  7.26s/it]
+  8%|▊         | 5/60 [00:31<06:37,  7.22s/it]
+ 10%|█         | 6/60 [00:35<05:35,  6.21s/it]
+ 12%|█▏        | 7/60 [00:40<05:04,  5.75s/it]
+ 13%|█▎        | 8/60 [00:45<04:54,  5.67s/it]
+ 15%|█▌        | 9/60 [00:52<05:13,  6.16s/it]
+ 17%|█▋        | 10/60 [01:04<06:28,  7.76s/it]
+ 18%|█▊        | 11/60 [01:15<07:17,  8.92s/it]
+ 20%|██        | 12/60 [01:20<06:05,  7.61s/it]
+ 22%|██▏       | 13/60 [01:26<05:36,  7.15s/it]
+ 23%|██▎       | 14/60 [01:32<05:20,  6.97s/it]
+ 25%|██▌       | 15/60 [01:39<05:05,  6.79s/it]
+ 27%|██▋       | 16/60 [01:47<05:23,  7.35s/it]
+ 28%|██▊       | 17/60 [02:32<13:18, 18.58s/it]
+ 30%|███       | 18/60 [02:41<11:01, 15.74s/it]
+ 32%|███▏      | 19/60 [02:54<10:01, 14.68s/it]
+ 33%|███▎      | 20/60 [03:55<19:07, 28.70s/it]
+ 35%|███▌      | 21/60 [04:02<14:28, 22.27s/it]
+ 37%|███▋      | 22/60 [04:11<11:35, 18.29s/it]
+ 38%|███▊      | 23/60 [04:45<14:11, 23.03s/it]
+ 40%|████      | 24/60 [04:52<10:55, 18.20s/it]
+ 42%|████▏     | 25/60 [04:57<08:17, 14.20s/it]
+ 43%|████▎     | 26/60 [05:02<06:31, 11.52s/it]
+ 45%|████▌     | 27/60 [05:44<11:14, 20.43s/it]
+ 47%|████▋     | 28/60 [05:50<08:37, 16.17s/it]
+ 48%|████▊     | 29/60 [05:55<06:38, 12.84s/it]
+ 50%|█████     | 30/60 [05:59<05:10, 10.35s/it]
+ 52%|█████▏    | 31/60 [07:01<12:27, 25.77s/it]
+ 53%|█████▎    | 32/60 [07:06<09:09, 19.61s/it]
+ 55%|█████▌    | 33/60 [07:10<06:42, 14.89s/it]
+ 57%|█████▋    | 34/60 [07:56<10:31, 24.28s/it]
+ 58%|█████▊    | 35/60 [08:04<07:57, 19.10s/it]
+ 60%|██████    | 36/60 [08:08<05:50, 14.61s/it]
+ 62%|██████▏   | 37/60 [08:13<04:30, 11.78s/it]
+ 63%|██████▎   | 38/60 [08:23<04:09, 11.34s/it]
+ 65%|██████▌   | 39/60 [08:30<03:27,  9.90s/it]
+ 67%|██████▋   | 40/60 [08:43<03:36, 10.85s/it]
+ 68%|██████▊   | 41/60 [08:46<02:45,  8.72s/it]
+ 70%|███████   | 42/60 [09:22<05:01, 16.77s/it]
+ 72%|███████▏  | 43/60 [09:28<03:48, 13.45s/it]
+ 73%|███████▎  | 44/60 [09:35<03:04, 11.51s/it]
+ 75%|███████▌  | 45/60 [09:41<02:30, 10.01s/it]
+ 77%|███████▋  | 46/60 [09:54<02:31, 10.84s/it]
+ 78%|███████▊  | 47/60 [10:02<02:08,  9.91s/it]
+ 80%|████████  | 48/60 [10:38<03:33, 17.82s/it]
+ 82%|████████▏ | 49/60 [10:43<02:33, 13.97s/it]
+ 83%|████████▎ | 50/60 [10:49<01:57, 11.73s/it]
+ 85%|████████▌ | 51/60 [11:46<03:46, 25.21s/it]
+ 87%|████████▋ | 52/60 [11:53<02:37, 19.65s/it]
+ 88%|████████▊ | 53/60 [11:57<01:46, 15.15s/it]
+ 90%|█████████ | 54/60 [12:01<01:10, 11.74s/it]
+ 92%|█████████▏| 55/60 [12:58<02:06, 25.33s/it]
+ 93%|█████████▎| 56/60 [13:41<02:02, 30.63s/it]
+ 95%|█████████▌| 57/60 [13:46<01:08, 22.90s/it]
+ 97%|█████████▋| 58/60 [13:56<00:37, 18.87s/it]
+ 98%|█████████▊| 59/60 [14:02<00:15, 15.24s/it]
+100%|██████████| 60/60 [14:05<00:00, 11.48s/it]Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\USER\AppData\Local\Temp\jieba.cache
+Loading model cost 0.366 seconds.
+Prefix dict has been built successfully.
+
+100%|██████████| 60/60 [14:06<00:00, 14.11s/it]
+***** predict metrics *****
+  predict_bleu-4                 =     5.2929
+  predict_model_preparation_time =     0.0031
+  predict_rouge-1                =    15.8162
+  predict_rouge-2                =     7.2181
+  predict_rouge-l                =    12.2867
+  predict_runtime                = 0:14:11.69
+  predict_samples_per_second     =      1.121
+  predict_steps_per_second       =       0.07
+[INFO|2026-10-28 01:46:16] llamafactory.train.sft.trainer:143 >> Saving prediction results to F:/phd_project/study2/full/runs/gate_flipped/pred\generated_predictions.jsonl

@@ -1,0 +1,6 @@
+numpy
+scipy
+scikit-learn
+sentence-transformers
+psutil
+# LLaMA-Factory, torch, transformers, peft are already installed in your existing environment (use that interpreter in PyCharm)

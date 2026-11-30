@@ -1,0 +1,22 @@
+{
+ "platform": "Windows-10-10.0.26200-SP0",
+ "python": "3.11.9",
+ "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+ "packages": {
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.1",
+  "peft": "0.17.1",
+  "llamafactory": "0.9.5.dev0",
+  "sentence-transformers": "6.1.0",
+  "scikit-learn": "1.6.0",
+  "numpy": "2.4.6",
+  "scipy": "1.14.1",
+  "accelerate": "1.11.0",
+  "flash-attn": null
+ },
+ "ram_gb": 31.7,
+ "cuda": true,
+ "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+ "gpu_vram_gb": 16.0,
+ "cuda_version": "12.4"
+}

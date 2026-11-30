@@ -1,0 +1,89 @@
+{
+ "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+ "n_train": 7806,
+ "n_test": 1910,
+ "representations": {
+  "original": {
+   "exact_duplicates": 0,
+   "clone_type12_duplicates": 47,
+   "top1_cosine_quantiles": {
+    "p5": 0.5076,
+    "p25": 0.5877,
+    "p50": 0.6476,
+    "p75": 0.7082,
+    "p95": 0.8005
+   },
+   "ge_0_90": 17,
+   "ge_0_95": 4,
+   "ge_0_99": 2,
+   "pairs_ge_0_90_with_token4gram_jaccard_ge_0_8": 0,
+   "pairs_ge_0_90_with_jaccard_lt_0_5": 12,
+   "vulnerable_test_with_cosine_ge_0_90": 11
+  },
+  "comments": {
+   "exact_duplicates": 0,
+   "clone_type12_duplicates": 47,
+   "top1_cosine_quantiles": {
+    "p5": 0.5083,
+    "p25": 0.5899,
+    "p50": 0.6533,
+    "p75": 0.7148,
+    "p95": 0.8091
+   },
+   "ge_0_90": 17,
+   "ge_0_95": 4,
+   "ge_0_99": 2,
+   "pairs_ge_0_90_with_token4gram_jaccard_ge_0_8": 0,
+   "pairs_ge_0_90_with_jaccard_lt_0_5": 12,
+   "vulnerable_test_with_cosine_ge_0_90": 13
+  },
+  "neutral": {
+   "exact_duplicates": 47,
+   "clone_type12_duplicates": 47,
+   "top1_cosine_quantiles": {
+    "p5": 0.7432,
+    "p25": 0.8291,
+    "p50": 0.8908,
+    "p75": 0.9432,
+    "p95": 0.9872
+   },
+   "ge_0_90": 870,
+   "ge_0_95": 412,
+   "ge_0_99": 81,
+   "pairs_ge_0_90_with_token4gram_jaccard_ge_0_8": 51,
+   "pairs_ge_0_90_with_jaccard_lt_0_5": 797,
+   "vulnerable_test_with_cosine_ge_0_90": 395
+  },
+  "linenum": {
+   "exact_duplicates": 0,
+   "clone_type12_duplicates": 47,
+   "top1_cosine_quantiles": {
+    "p5": 0.5313,
+    "p25": 0.6132,
+    "p50": 0.6724,
+    "p75": 0.7294,
+    "p95": 0.8134
+   },
+   "ge_0_90": 18,
+   "ge_0_95": 5,
+   "ge_0_99": 2,
+   "pairs_ge_0_90_with_token4gram_jaccard_ge_0_8": 0,
+   "pairs_ge_0_90_with_jaccard_lt_0_5": 17,
+   "vulnerable_test_with_cosine_ge_0_90": 12
+  }
+ },
+ "function_name_overlap": {
+  "test_functions_whose_name_occurs_in_train": 46,
+  "of": 1910,
+  "vulnerable": 33
+ },
+ "blank_cve": {
+  "train": 700,
+  "train_n": 7806,
+  "test": 167,
+  "test_vulnerable": 94,
+  "test_blank_retrieving_blank_train_exemplar": 103
+ },
+ "retrieved_exemplar_ge_0_90": 19,
+ "leak_queries": 13
+}

@@ -1,0 +1,55 @@
+{
+ "arm": "clean",
+ "n": 955,
+ "contrasts": {
+  "retrieved - null [FALSE-ALARM rate]": [
+   3.2460732984293195,
+   1.7208318723702665,
+   4.935376456882335
+  ],
+  "random - null [FALSE-ALARM rate]": [
+   -0.5235602094240838,
+   -1.3528748590755355,
+   0.23475559237779625
+  ],
+  "retrieved - random, both showing a VULNERABLE exemplar [FALSE-ALARM rate]": [
+   6.9383079692358045,
+   3.932903668896999,
+   10.244599826322464
+  ],
+  "retrieved - random, both showing a CLEAN exemplar [FALSE-ALARM rate]": [
+   1.763668430335097,
+   0.7352671244709338,
+   2.9629918530074537
+  ],
+  "LABEL EFFECT inside retrieved: shown vulnerable - shown clean [FALSE-ALARM rate]": [
+   5.9682903325515015,
+   2.8681692968023786,
+   9.263186937271438
+  ],
+  "LABEL EFFECT inside random: shown vulnerable - shown clean [FALSE-ALARM rate]": [
+   0.7936507936507936,
+   0.17792804181968735,
+   1.6771488469601679
+  ],
+  "flipped - retrieved, all rows [FALSE-ALARM rate]": [
+   -0.7329842931937173,
+   -2.4802918580624604,
+   0.9232288037166093
+  ],
+  "flipped - retrieved, true neighbour VULNERABLE (lie says clean) [FALSE-ALARM rate]": [
+   -7.216494845360824,
+   -10.499023706942292,
+   -4.357548863183087
+  ],
+  "flipped - retrieved, true neighbour CLEAN (lie says vulnerable) [FALSE-ALARM rate]": [
+   3.7037037037037033,
+   1.831376386170907,
+   5.704354469060352
+  ]
+ },
+ "verdict": [
+  "LABEL-FOLLOWING on CLEAN functions (pre-specified: shown-vulnerable minus shown-clean false-alarm rate >= 3 points with CI above 0, in random OR retrieved): YES - random +0.8 [+0.2, +1.7]; retrieved +6.0 [+2.9, +9.3]",
+  "A LYING 'vulnerable' label on a clean neighbour RAISES false alarms: +3.7 [+1.8, +5.7]"
+ ]
+}

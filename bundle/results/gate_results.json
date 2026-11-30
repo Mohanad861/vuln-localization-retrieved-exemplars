@@ -1,0 +1,66 @@
+{
+ "arm": "vul",
+ "n": 955,
+ "contrasts": {
+  "retrieved - null [Detection]": [
+   8.37696335078534,
+   6.0484859999525025,
+   10.890132201804514
+  ],
+  "random - null [Detection]": [
+   -1.5706806282722512,
+   -2.760387413675853,
+   -0.401173520561685
+  ],
+  "retrieved - random, both showing a VULNERABLE exemplar [Detection]": [
+   15.599520640287615,
+   11.434004274539628,
+   19.901883129299737
+  ],
+  "retrieved - random, both showing a CLEAN exemplar [Detection]": [
+   1.530612244897959,
+   0.4739056390261392,
+   2.956989247311828
+  ],
+  "LABEL EFFECT inside retrieved: shown vulnerable - shown clean [Detection]": [
+   15.876137311052307,
+   11.732330129735708,
+   20.118604785374643
+  ],
+  "LABEL EFFECT inside random: shown vulnerable - shown clean [Detection]": [
+   1.8072289156626504,
+   0.6912045129508979,
+   3.225806451612903
+  ],
+  "flipped - retrieved, all rows [Detection]": [
+   -7.74869109947644,
+   -10.221946958414481,
+   -5.434506263817243
+  ],
+  "flipped - retrieved, true neighbour VULNERABLE (lie says clean) [Detection]": [
+   -15.2753108348135,
+   -19.270880681818184,
+   -11.560667126266107
+  ],
+  "flipped - retrieved, true neighbour CLEAN (lie says vulnerable) [Detection]": [
+   3.061224489795918,
+   1.1590062111801243,
+   5.280698759531126
+  ],
+  "planted - null [detection]": [
+   69.31937172774869,
+   64.25604959498388,
+   73.81811273162371
+  ],
+  "planted - null [exact]": [
+   36.02094240837697,
+   31.057432034835823,
+   41.50001465416178
+  ]
+ },
+ "verdict": [
+  "POSITIVE CONTROL PASSED (planted exact >= null + 10 points, CI above 0).",
+  "RELEVANCE (label held fixed) matters: +15.6 [+11.4, +19.9]",
+  "LIE 'vulnerable -> clean' suppresses detection: -15.3 [-19.3, -11.6]; LIE 'clean -> vulnerable' raises detection: +3.1 [+1.2, +5.3]"
+ ]
+}

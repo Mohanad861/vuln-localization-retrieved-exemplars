@@ -1,0 +1,178 @@
+{
+ "train_base_null": {
+  "file_name": "train_base_null.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "train_base_random": {
+  "file_name": "train_base_random.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "train_base_retrieved": {
+  "file_name": "train_base_retrieved.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "train_base_unannotated": {
+  "file_name": "train_base_unannotated.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "train_comments_null": {
+  "file_name": "train_comments_null.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "train_linenum_null": {
+  "file_name": "train_linenum_null.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "train_neutral_null": {
+  "file_name": "train_neutral_null.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "train_base_retrieved_posonly": {
+  "file_name": "train_base_retrieved_posonly.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "test_base_null": {
+  "file_name": "test_base_null.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "test_base_random": {
+  "file_name": "test_base_random.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "test_base_retrieved": {
+  "file_name": "test_base_retrieved.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "test_base_unannotated": {
+  "file_name": "test_base_unannotated.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "test_comments_null": {
+  "file_name": "test_comments_null.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "test_linenum_null": {
+  "file_name": "test_linenum_null.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "test_neutral_null": {
+  "file_name": "test_neutral_null.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "gate_retrieved": {
+  "file_name": "gate_retrieved.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "gate_random": {
+  "file_name": "gate_random.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "gate_planted": {
+  "file_name": "gate_planted.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "gate_flipped": {
+  "file_name": "gate_flipped.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "gatec_retrieved": {
+  "file_name": "gatec_retrieved.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "gatec_random": {
+  "file_name": "gatec_random.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ },
+ "gatec_flipped": {
+  "file_name": "gatec_flipped.json",
+  "columns": {
+   "prompt": "input",
+   "response": "output",
+   "system": "instruction"
+  }
+ }
+}

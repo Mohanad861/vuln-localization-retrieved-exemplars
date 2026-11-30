@@ -1,0 +1,27 @@
+{
+ "gold_is_vulnerable_statement": {
+  "n": 60,
+  "agreement": 0.567,
+  "cohen_kappa": 0.419
+ },
+ "fix_only_context": {
+  "n": 60,
+  "agreement": 0.667,
+  "cohen_kappa": 0.502
+ },
+ "other_vulnerable_lines_missing": {
+  "n": 60,
+  "agreement": 0.733,
+  "cohen_kappa": 0.605
+ },
+ "prediction_acceptable": {
+  "n": 60,
+  "agreement": 0.467,
+  "cohen_kappa": 0.076
+ },
+ "comments_hint_label": {
+  "n": 60,
+  "agreement": 0.8,
+  "cohen_kappa": 0.55
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "smoke": false,
+ "raw": {
+  "train": {
+   "1": 4074,
+   "0": 4074
+  },
+  "test": {
+   "1": 1007,
+   "0": 1007
+  }
+ },
+ "audit_source": {
+  "cve_overlap": 0,
+  "blank_cve_test": 174,
+  "exact_duplicates_test_in_train": 0
+ },
+ "embedder": "sentence-transformers:sentence-transformers/all-MiniLM-L6-v2",
+ "test_vs_train_top1_similarity": {
+  "q": [
+   0.5081748217344284,
+   0.5895162224769592,
+   0.6515105366706848,
+   0.7118133455514908,
+   0.8016654521226882
+  ],
+  "ge_090": 20,
+  "ge_095": 4,
+  "ge_099": 2
+ },
+ "length_counter": "tokenizer:Qwen/Qwen2.5-Coder-3B-Instruct",
+ "excluded": {
+  "train": {
+   "gold_is_comment": 169,
+   "too_long": 3
+  },
+  "test": {
+   "gold_is_comment": 50,
+   "too_long": 2
+  }
+ },
+ "final": {
+  "train": {
+   "n": 7806,
+   "pos": 3903
+  },
+  "test": {
+   "n": 1910,
+   "pos": 955
+  }
+ },
+ "exemplar_label_agreement_test": 0.5916230366492147
+}

@@ -1,0 +1,2382 @@
+﻿id,stratum,label,code,gold_lines,model_output,gold_is_vulnerable_statement,fix_only_context,other_vulnerable_lines_missing,prediction_acceptable,comments_hint_label,notes
+test_n819,C_correct_clear,clean,"png_handle_iTXt(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
+{
+   png_textp text_ptr;
+   png_charp key, lang, text, lang_key;
+   int comp_flag;
+   int comp_type = 0;
+   int ret;
+   png_size_t slength, prefix_len, data_len;
+
+   png_debug(1, ""in png_handle_iTXt"");
+
+#ifdef PNG_USER_LIMITS_SUPPORTED
+   if (png_ptr->user_chunk_cache_max != 0)
+   {
+      if (png_ptr->user_chunk_cache_max == 1)
+      {
+         png_crc_finish(png_ptr, length);
+         return;
+      }
+      if (--png_ptr->user_chunk_cache_max == 1)
+      {
+         png_warning(png_ptr, ""No space in chunk cache for iTXt"");
+         png_crc_finish(png_ptr, length);
+         return;
+      }
+   }
+#endif
+
+   if (!(png_ptr->mode & PNG_HAVE_IHDR))
+      png_error(png_ptr, ""Missing IHDR before iTXt"");
+
+   if (png_ptr->mode & PNG_HAVE_IDAT)
+      png_ptr->mode |= PNG_AFTER_IDAT;
+
+#ifdef PNG_MAX_MALLOC_64K
+   /* We will no doubt have problems with chunks even half this size, but
+      there is no hard and fast rule to tell us where to stop. */
+   if (length > (png_uint_32)65535L)
+   {
+     png_warning(png_ptr, ""iTXt chunk too large to fit in memory"");
+     png_crc_finish(png_ptr, length);
+     return;
+   }
+#endif
+
+   png_free(png_ptr, png_ptr->chunkdata);
+   png_ptr->chunkdata = (png_charp)png_malloc_warn(png_ptr, length + 1);
+   if (png_ptr->chunkdata == NULL)
+   {
+     png_warning(png_ptr, ""No memory to process iTXt chunk."");
+     return;
+   }
+   slength = (png_size_t)length;
+   png_crc_read(png_ptr, (png_bytep)png_ptr->chunkdata, slength);
+   if (png_crc_finish(png_ptr, 0))
+   {
+      png_free(png_ptr, png_ptr->chunkdata);
+      png_ptr->chunkdata = NULL;
+      return;
+   }
+
+   png_ptr->chunkdata[slength] = 0x00;
+
+   for (lang = png_ptr->chunkdata; *lang; lang++)
+      /* Empty loop */ ;
+   lang++;        /* Skip NUL separator */
+
+   /* iTXt must have a language tag (possibly empty), two compression bytes,
+    * translated keyword (possibly empty), and possibly some text after the
+    * keyword
+    */
+
+   if (lang >= png_ptr->chunkdata + slength - 3)
+   {
+      png_warning(png_ptr, ""Truncated iTXt chunk"");
+      png_free(png_ptr, png_ptr->chunkdata);
+      png_ptr->chunkdata = NULL;
+      return;
+   }
+   else
+   {
+       comp_flag = *lang++;
+       comp_type = *lang++;
+   }
+
+   for (lang_key = lang; *lang_key; lang_key++)
+      /* Empty loop */ ;
+   lang_key++;        /* Skip NUL separator */
+
+   if (lang_key >= png_ptr->chunkdata + slength)
+   {
+      png_warning(png_ptr, ""Truncated iTXt chunk"");
+      png_free(png_ptr, png_ptr->chunkdata);
+      png_ptr->chunkdata = NULL;
+      return;
+   }
+
+   for (text = lang_key; *text; text++)
+      /* Empty loop */ ;
+   text++;        /* Skip NUL separator */
+   if (text >= png_ptr->chunkdata + slength)
+   {
+      png_warning(png_ptr, ""Malformed iTXt chunk"");
+      png_free(png_ptr, png_ptr->chunkdata);
+      png_ptr->chunkdata = NULL;
+      return;
+   }
+
+   prefix_len = text - png_ptr->chunkdata;
+
+   key=png_ptr->chunkdata;
+   if (comp_flag)
+       png_decompress_chunk(png_ptr, comp_type,
+         (size_t)length, prefix_len, &data_len);
+   else
+       data_len = png_strlen(png_ptr->chunkdata + prefix_len);
+   text_ptr = (png_textp)png_malloc_warn(png_ptr,
+      (png_uint_32)png_sizeof(png_text));
+   if (text_ptr == NULL)
+   {
+     png_warning(png_ptr, ""Not enough memory to process iTXt chunk."");
+     png_free(png_ptr, png_ptr->chunkdata);
+     png_ptr->chunkdata = NULL;
+     return;
+   }
+   text_ptr->compression = (int)comp_flag + 1;
+   text_ptr->lang_key = png_ptr->chunkdata + (lang_key - key);
+   text_ptr->lang = png_ptr->chunkdata + (lang - key);
+   text_ptr->itxt_length = data_len;
+   text_ptr->text_length = 0;
+   text_ptr->key = png_ptr->chunkdata;
+   text_ptr->text = png_ptr->chunkdata + prefix_len;
+
+   ret = png_set_text_2(png_ptr, info_ptr, text_ptr, 1);
+
+   png_free(png_ptr, text_ptr);
+   png_free(png_ptr, png_ptr->chunkdata);
+   png_ptr->chunkdata = NULL;
+   if (ret)
+     png_error(png_ptr, ""Insufficient memory to store iTXt chunk."");
+}
+
+",,No vulnerabilities in the code!,NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.96 comm=0.90
+test_n113,C_correct_clear,clean,"static void SendDamagedRectsRecursive(ui::Layer* layer) {
+  layer->SendDamagedRects();
+  for (auto* child : layer->children())
+    SendDamagedRectsRecursive(child);
+}
+
+",,No vulnerabilities in the code!,NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.97 comm=0.99
+test_p184,V_detected_not_exact,vulnerable," static char *ps_files_path_create(char *buf, size_t buflen, ps_files *data, const char *key)
+ {
+{
+	size_t len;
+	const char *p;
+	char c;
+	int ret = 1;
+
+	for (p = key; (c = *p); p++) {
+		/* valid characters are a..z,A..Z,0..9 */
+		if (!((c >= 'a' && c <= 'z')
+				|| (c >= 'A' && c <= 'Z')
+				|| (c >= '0' && c <= '9')
+				|| c == ','
+				|| c == '-')) {
+			ret = 0;
+			break;
+		}
+	}
+
+	len = p - key;
+
+	/* Somewhat arbitrary length limit here, but should be way more than
+	   anyone needs and avoids file-level warnings later on if we exceed MAX_PATH */
+	if (len == 0 || len > 128) {
+		ret = 0;
+	}
+
+	return ret;
+}
+
+static char *ps_files_path_create(char *buf, size_t buflen, ps_files *data, const char *key)
+{
+	size_t key_len;
+	const char *p;
+	int i;
+	int n;
+
+	key_len = strlen(key);
+	if (key_len <= data->dirdepth ||
+		buflen < (strlen(data->basedir) + 2 * data->dirdepth + key_len + 5 + sizeof(FILE_PREFIX))) {
+		return NULL;
+	}
+
+	p = key;
+	memcpy(buf, data->basedir, data->basedir_len);
+	n = data->basedir_len;
+	buf[n++] = PHP_DIR_SEPARATOR;
+	for (i = 0; i < (int)data->dirdepth; i++) {
+		buf[n++] = *p++;
+		buf[n++] = PHP_DIR_SEPARATOR;
+	}
+	memcpy(buf + n, FILE_PREFIX, sizeof(FILE_PREFIX) - 1);
+	n += sizeof(FILE_PREFIX) - 1;
+	memcpy(buf + n, key, key_len);
+	n += key_len;
+ 
+                ps_files_close(data);
+ 
+               if (!ps_files_valid_key(key)) {
+                        php_error_docref(NULL TSRMLS_CC, E_WARNING, ""The session id is too long or contains illegal characters, valid characters are a-z, A-Z, 0-9 and '-,'"");
+                       PS(invalid_session_id) = 1;
+                        return;
+                }
+                if (!ps_files_path_create(buf, sizeof(buf), data, key)) {
+                        return;
+                }
+	if (data->fd != -1) {
+#ifdef PHP_WIN32
+		/* On Win32 locked files that are closed without being explicitly unlocked
+		   will be unlocked only when ""system resources become available"". */
+		flock(data->fd, LOCK_UN);
+#endif
+		close(data->fd);
+		data->fd = -1;
+	}
+}
+
+static void ps_files_open(ps_files *data, const char *key TSRMLS_DC)
+{
+	char buf[MAXPATHLEN];
+
+	if (data->fd < 0 || !data->lastkey || strcmp(key, data->lastkey)) {
+		if (data->lastkey) {
+			efree(data->lastkey);
+			data->lastkey = NULL;
+		}
+
+		ps_files_close(data);
+
+		if (!ps_files_valid_key(key)) {
+			php_error_docref(NULL TSRMLS_CC, E_WARNING, ""The session id is too long or contains illegal characters, valid characters are a-z, A-Z, 0-9 and '-,'"");
+			PS(invalid_session_id) = 1;
+			return;
+		}
+		if (!ps_files_path_create(buf, sizeof(buf), data, key)) {
+			return;
+		}
+
+		data->lastkey = estrdup(key);
+
+		data->fd = VCWD_OPEN_MODE(buf, O_CREAT | O_RDWR | O_BINARY, data->filemode);
+
+		if (data->fd != -1) {
+#ifndef PHP_WIN32
+			/* check to make sure that the opened file is not a symlink, linking to data outside of allowable dirs */
+			if (PG(open_basedir)) {
+				struct stat sbuf;
+
+				if (fstat(data->fd, &sbuf)) {
+					close(data->fd);
+					return;
+				}
+				if (S_ISLNK(sbuf.st_mode) && php_check_open_basedir(buf TSRMLS_CC)) {
+					close(data->fd);
+					return;
+				}
+			}
+#endif
+			flock(data->fd, LOCK_EX);
+
+#ifdef F_SETFD
+# ifndef FD_CLOEXEC
+#  define FD_CLOEXEC 1
+# endif
+			if (fcntl(data->fd, F_SETFD, FD_CLOEXEC)) {
+				php_error_docref(NULL TSRMLS_CC, E_WARNING, ""fcntl(%d, F_SETFD, FD_CLOEXEC) failed: %s (%d)"", data->fd, strerror(errno), errno);
+			}
+#endif
+		} else {
+			php_error_docref(NULL TSRMLS_CC, E_WARNING, ""open(%s, O_RDWR) failed: %s (%d)"", buf, strerror(errno), errno);
+		}
+	}
+}
+
+static int ps_files_cleanup_dir(const char *dirname, int maxlifetime TSRMLS_DC)
+{
+	DIR *dir;
+	char dentry[sizeof(struct dirent) + MAXPATHLEN];
+	struct dirent *entry = (struct dirent *) &dentry;
+	struct stat sbuf;
+	char buf[MAXPATHLEN];
+	time_t now;
+	int nrdels = 0;
+	size_t dirname_len;
+
+	dir = opendir(dirname);
+	if (!dir) {
+		php_error_docref(NULL TSRMLS_CC, E_NOTICE, ""ps_files_cleanup_dir: opendir(%s) failed: %s (%d)"", dirname, strerror(errno), errno);
+		return (0);
+	}
+
+	time(&now);
+
+        return (nrdels);
+ }
+ 
+ #define PS_FILES_DATA ps_files *data = PS_GET_MOD_DATA()
+ 
+ PS_OPEN_FUNC(files)
+						(now - sbuf.st_mtime) > maxlifetime) {
+					VCWD_UNLINK(buf);
+					nrdels++;
+				}
+			}
+
+","if (!ps_files_valid_key(key)) {
+PS(invalid_session_id) = 1;","I found security vulnerability in the following lines:
+                       PS(invalid_session_id) = 1;",Y,N,Y,Y,Y,annotator A (raw); P(chosen letter): gold=0.60 fix_=0.53 othe=0.59 pred=0.84 comm=0.70
+test_p335,V_not_detected,vulnerable,"static inline int file_list_cpu(struct file *file)
+{
+#ifdef CONFIG_SMP
+	return file->f_sb_list_cpu;
+#else
+	return smp_processor_id();
+#endif
+}
+
+","{
+#ifdef CONFIG_SMP
+return file->f_sb_list_cpu;
+#else
+return smp_processor_id();
+#endif
+}",No vulnerabilities in the code!,N,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.42 fix_=0.83 othe=0.92 pred=0.68 comm=0.93
+test_p539,V_detected_not_exact,vulnerable,"int ChromeBrowserMainParts::PreCreateThreadsImpl() {
+  TRACE_EVENT0(""startup"", ""ChromeBrowserMainParts::PreCreateThreadsImpl"")
+  run_message_loop_ = false;
+#if !defined(OS_ANDROID)
+  chrome::MaybeShowInvalidUserDataDirWarningDialog();
+#endif  // !defined(OS_ANDROID)
+  if (!PathService::Get(chrome::DIR_USER_DATA, &user_data_dir_))
+    return chrome::RESULT_CODE_MISSING_DATA;
+
+  MediaCaptureDevicesDispatcher::GetInstance();
+
+#if !defined(OS_ANDROID)
+  process_singleton_.reset(new ChromeProcessSingleton(
+      user_data_dir_, base::Bind(&ProcessSingletonNotificationCallback)));
+
+  first_run::IsChromeFirstRun();
+#endif  // !defined(OS_ANDROID)
+
+  scoped_refptr<base::SequencedTaskRunner> local_state_task_runner =
+      JsonPrefStore::GetTaskRunnerForFile(
+          base::FilePath(chrome::kLocalStorePoolName),
+          BrowserThread::GetBlockingPool());
+
+  {
+    TRACE_EVENT0(""startup"",
+      ""ChromeBrowserMainParts::PreCreateThreadsImpl:InitBrowswerProcessImpl"");
+    browser_process_.reset(new BrowserProcessImpl(local_state_task_runner.get(),
+                                                  parsed_command_line()));
+  }
+
+  if (parsed_command_line().HasSwitch(switches::kEnableProfiling)) {
+    TRACE_EVENT0(""startup"",
+        ""ChromeBrowserMainParts::PreCreateThreadsImpl:InitProfiling"");
+    std::string flag =
+      parsed_command_line().GetSwitchValueASCII(switches::kEnableProfiling);
+    tracked_objects::ThreadData::Status status =
+          tracked_objects::ThreadData::PROFILING_ACTIVE;
+    if (flag.compare(""0"") != 0)
+      status = tracked_objects::ThreadData::DEACTIVATED;
+    tracked_objects::ThreadData::InitializeAndSetTrackingStatus(status);
+  }
+
+  local_state_ = InitializeLocalState(
+      local_state_task_runner.get(), parsed_command_line());
+
+#if !defined(OS_ANDROID)
+  master_prefs_.reset(new first_run::MasterPrefs);
+  browser_creator_.reset(new StartupBrowserCreator);
+  chrome::UMABrowsingActivityObserver::Init();
+#endif  // !defined(OS_ANDROID)
+
+#if !defined(OS_CHROMEOS)
+  {
+    TRACE_EVENT0(""startup"",
+        ""ChromeBrowserMainParts::PreCreateThreadsImpl:ConvertFlags"");
+    about_flags::PrefServiceFlagsStorage flags_storage_(
+        g_browser_process->local_state());
+    about_flags::ConvertFlagsToSwitches(&flags_storage_,
+                                        base::CommandLine::ForCurrentProcess(),
+                                        about_flags::kAddSentinels);
+  }
+#endif  // !defined(OS_CHROMEOS)
+
+  local_state_->UpdateCommandLinePrefStore(
+      new CommandLinePrefStore(base::CommandLine::ForCurrentProcess()));
+
+  crash_keys::SetSwitchesFromCommandLine(
+      base::CommandLine::ForCurrentProcess());
+
+#if defined(OS_MACOSX)
+  std::string locale =
+      parameters().ui_task ? ""en-US"" : l10n_util::GetLocaleOverride();
+  browser_process_->SetApplicationLocale(locale);
+#else
+  const std::string locale =
+      local_state_->GetString(prefs::kApplicationLocale);
+
+
+  TRACE_EVENT_BEGIN0(""startup"",
+      ""ChromeBrowserMainParts::PreCreateThreadsImpl:InitResourceBundle"");
+  const std::string loaded_locale =
+      ui::ResourceBundle::InitSharedInstanceWithLocale(
+          locale, NULL, ui::ResourceBundle::LOAD_COMMON_RESOURCES);
+  TRACE_EVENT_END0(""startup"",
+      ""ChromeBrowserMainParts::PreCreateThreadsImpl:InitResourceBundle"");
+
+  if (loaded_locale.empty() &&
+      !parsed_command_line().HasSwitch(switches::kNoErrorDialogs)) {
+    ShowMissingLocaleMessageBox();
+    return chrome::RESULT_CODE_MISSING_DATA;
+  }
+  CHECK(!loaded_locale.empty()) << ""Locale could not be found for "" << locale;
+  browser_process_->SetApplicationLocale(loaded_locale);
+
+  {
+    TRACE_EVENT0(""startup"",
+        ""ChromeBrowserMainParts::PreCreateThreadsImpl:AddDataPack"");
+    base::FilePath resources_pack_path;
+    PathService::Get(chrome::FILE_RESOURCES_PACK, &resources_pack_path);
+#if defined(OS_ANDROID)
+    ui::LoadMainAndroidPackFile(""assets/resources.pak"", resources_pack_path);
+#else
+    ResourceBundle::GetSharedInstance().AddDataPackFromPath(
+        resources_pack_path, ui::SCALE_FACTOR_NONE);
+#endif  // defined(OS_ANDROID)
+  }
+#endif  // defined(OS_MACOSX)
+
+#if !defined(OS_ANDROID) && !defined(OS_CHROMEOS)
+  if (first_run::IsChromeFirstRun()) {
+    first_run::ProcessMasterPreferencesResult pmp_result =
+        first_run::ProcessMasterPreferences(user_data_dir_,
+                                            master_prefs_.get());
+    if (pmp_result == first_run::EULA_EXIT_NOW)
+      return chrome::RESULT_CODE_EULA_REFUSED;
+
+    if (!parsed_command_line().HasSwitch(switches::kApp) &&
+        !parsed_command_line().HasSwitch(switches::kAppId) &&
+        !parsed_command_line().HasSwitch(switches::kShowAppList)) {
+      AddFirstRunNewTabs(browser_creator_.get(), master_prefs_->new_tabs);
+    }
+
+
+     if (!master_prefs_->variations_seed.empty() ||
+         !master_prefs_->compressed_variations_seed.empty()) {
+       if (!master_prefs_->variations_seed.empty()) {
+        local_state_->SetString(prefs::kVariationsSeed,
+                              master_prefs_->variations_seed);
+       }
+       if (!master_prefs_->compressed_variations_seed.empty()) {
+        local_state_->SetString(prefs::kVariationsCompressedSeed,
+                                master_prefs_->compressed_variations_seed);
+       }
+       if (!master_prefs_->variations_seed_signature.empty()) {
+        local_state_->SetString(prefs::kVariationsSeedSignature,
+                                master_prefs_->variations_seed_signature);
+       }
+      local_state_->SetInt64(prefs::kVariationsSeedDate,
+                              base::Time::Now().ToInternalValue());
+     }
+ 
+    if (!master_prefs_->suppress_default_browser_prompt_for_version.empty()) {
+      local_state_->SetString(
+          prefs::kBrowserSuppressDefaultBrowserPrompt,
+          master_prefs_->suppress_default_browser_prompt_for_version);
+    }
+
+#if defined(OS_WIN)
+    if (!master_prefs_->welcome_page_on_os_upgrade_enabled)
+      local_state_->SetBoolean(prefs::kWelcomePageOnOSUpgradeEnabled, false);
+#endif
+  }
+#endif  // !defined(OS_ANDROID) && !defined(OS_CHROMEOS)
+
+#if defined(OS_LINUX) || defined(OS_OPENBSD) || defined(OS_MACOSX)
+  base::debug::SetCrashKeyValue(crash_keys::kChannel,
+                                chrome::GetChannelString());
+#endif  // defined(OS_LINUX) || defined(OS_OPENBSD) || defined(OS_MACOSX)
+
+  tracking_synchronizer_ = new metrics::TrackingSynchronizer(
+      make_scoped_ptr(new base::DefaultTickClock()));
+
+#if defined(OS_MACOSX)
+  SecKeychainAddCallback(&KeychainCallback, 0, NULL);
+#endif  // defined(OS_MACOSX)
+
+#if defined(OS_CHROMEOS)
+  chromeos::CrosSettings::Initialize();
+#endif  // defined(OS_CHROMEOS)
+
+  SetupMetricsAndFieldTrials();
+
+  browser_process_->PreCreateThreads();
+
+  return content::RESULT_CODE_NORMAL_EXIT;
+}
+
+","local_state_->SetString(prefs::kVariationsSeed,
+master_prefs_->variations_seed);
+local_state_->SetString(prefs::kVariationsCompressedSeed,
+master_prefs_->compressed_variations_seed);
+local_state_->SetString(prefs::kVariationsSeedSignature,
+master_prefs_->variations_seed_signature);
+local_state_->SetInt64(prefs::kVariationsSeedDate,","I found security vulnerability in the following lines:
+        local_state_->SetString(prefs::kVariationsSeed,
+                              master_prefs_->variations_seed);
+        local_state_->SetString(prefs::kVariationsCompressedSeed,
+                                master_prefs_->compressed_variations_seed);
+        local_state_->SetString(prefs::kVariationsSeedSignature,
+                                master_prefs_->variations_seed_signature);
+      local_state_->SetInt64(prefs::kVariationsSeedDate,
+                              base::Time::Now().ToInternalValue());",Y,N,NA,Y,N,annotator A (raw); P(chosen letter): gold=0.68 fix_=0.68 pred=0.70 comm=0.80; code cut for length
+test_p100,V_detected_not_exact,vulnerable,"std::string ChromeOSGetKeyboardOverlayId(const std::string& input_method_id) {
+  for (size_t i = 0; i < arraysize(kKeyboardOverlayMap); ++i) {
+    if (kKeyboardOverlayMap[i].input_method_id == input_method_id) {
+      return kKeyboardOverlayMap[i].keyboard_overlay_id;
+    }
+   }
+  return """";
+}
+
+","for (size_t i = 0; i < arraysize(kKeyboardOverlayMap); ++i) {
+if (kKeyboardOverlayMap[i].input_method_id == input_method_id) {
+return kKeyboardOverlayMap[i].keyboard_overlay_id;
+}
+return """";
+}","I found security vulnerability in the following lines:
+  for (size_t i = 0; i < arraysize(kKeyboardOverlayMap); ++i) {
+    if (kKeyboardOverlayMap[i].input_method_id == input_method_id) {
+      return kKeyboardOverlayMap[i].keyboard_overlay_id;
+    }",Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.49 fix_=0.70 othe=0.73 pred=0.59 comm=0.96
+test_p187,V_detected_not_exact,vulnerable,"AppProto AppLayerProtoDetectGetProto(AppLayerProtoDetectThreadCtx *tctx,
+                                     Flow *f,
+                                     uint8_t *buf, uint32_t buflen,
+                                     uint8_t ipproto, uint8_t direction)
+{
+    SCEnter();
+    SCLogDebug(""buflen %u for %s direction"", buflen,
+             (direction & STREAM_TOSERVER) ? ""toserver"" : ""toclient"");
+ 
+     AppProto alproto = ALPROTO_UNKNOWN;
+ 
+     if (!FLOW_IS_PM_DONE(f, direction)) {
+         AppProto pm_results[ALPROTO_MAX];
+        uint16_t pm_matches = AppLayerProtoDetectPMGetProto(tctx, f,
+                                                   buf, buflen,
+                                                   direction,
+                                                   ipproto,
+                                                    pm_results);
+         if (pm_matches > 0) {
+             alproto = pm_results[0];
+            goto end;
+         }
+     }
+ 
+    if (!FLOW_IS_PP_DONE(f, direction)) {
+        alproto = AppLayerProtoDetectPPGetProto(f, buf, buflen,
+                                                ipproto, direction);
+        if (alproto != ALPROTO_UNKNOWN)
+            goto end;
+    }
+
+    /* Look if flow can be found in expectation list */
+    if (!FLOW_IS_PE_DONE(f, direction)) {
+        alproto = AppLayerProtoDetectPEGetProto(f, ipproto, direction);
+     }
+ 
+  end:
+     SCReturnUInt(alproto);
+ }
+
+",goto end;,"I found security vulnerability in the following lines:
+        uint16_t pm_matches = AppLayerProtoDetectPMGetProto(tctx, f,
+                                                   buf, buflen,
+                                                   direction,
+                                                   ipproto,
+            goto end;
+  end:",Y,Y,N,Y,N,annotator A (raw); P(chosen letter): gold=0.46 fix_=0.54 othe=0.54 pred=0.48 comm=0.70
+test_p451,V_exact,vulnerable,"AppModalDialog::AppModalDialog(WebContents* web_contents, const string16& title)
+     : valid_(true),
+       native_dialog_(NULL),
+       title_(title),
+      web_contents_(web_contents) {
+ }
+
+",web_contents_(web_contents) {,"I found security vulnerability in the following lines:
+      web_contents_(web_contents) {",N,N,N,U,N,annotator A (raw); P(chosen letter): gold=0.45 fix_=0.92 othe=0.96 pred=0.62 comm=0.99
+test_p384,V_not_detected,vulnerable,"LinkChangeSerializerMarkupAccumulator::LinkChangeSerializerMarkupAccumulator(PageSerializer* serializer, Document* document, Vector<Node*>* nodes, LinkLocalPathMap* links, String directoryName)
+    : SerializerMarkupAccumulator(serializer, document, nodes)
+    , m_replaceLinks(links)
+    , m_directoryName(directoryName)
+{
+}
+
+",": SerializerMarkupAccumulator(serializer, document, nodes)
+, m_replaceLinks(links)
+, m_directoryName(directoryName)
+{
+}",No vulnerabilities in the code!,N,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.48 fix_=0.86 othe=0.96 pred=0.64 comm=0.98
+test_p638,V_exact,vulnerable,"static inline int unuse_pmd_range(struct vm_area_struct *vma, pud_t *pud,
+				unsigned long addr, unsigned long end,
+				swp_entry_t entry, struct page *page)
+{
+	pmd_t *pmd;
+	unsigned long next;
+	int ret;
+
+ 	pmd = pmd_offset(pud, addr);
+ 	do {
+ 		next = pmd_addr_end(addr, end);
+		if (unlikely(pmd_trans_huge(*pmd)))
+			continue;
+		if (pmd_none_or_clear_bad(pmd))
+ 			continue;
+ 		ret = unuse_pte_range(vma, pmd, addr, next, entry, page);
+ 		if (ret)
+			return ret;
+	} while (pmd++, addr = next, addr != end);
+	return 0;
+}
+
+","if (unlikely(pmd_trans_huge(*pmd)))
+continue;
+if (pmd_none_or_clear_bad(pmd))","I found security vulnerability in the following lines:
+		if (unlikely(pmd_trans_huge(*pmd)))
+			continue;
+		if (pmd_none_or_clear_bad(pmd))",Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.67 fix_=0.75 othe=0.79 pred=0.80 comm=0.76
+test_n148,C_correct_clear,clean,"static bool checkIfCover(const GifImageDesc& target, const GifImageDesc& covered) {
+ return target.Left <= covered.Left
+ && covered.Left + covered.Width <= target.Left + target.Width
+ && target.Top <= covered.Top
+ && covered.Top + covered.Height <= target.Top + target.Height;
+}
+
+",,No vulnerabilities in the code!,NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.97 comm=0.98
+test_p45,V_detected_not_exact,vulnerable,"  bool ChangeInputMethodViaIBus(const std::string& input_method_id) {
+    if (!initialized_successfully_)
+      return false;
+
+    std::string input_method_id_to_switch = input_method_id;
+
+    if (!InputMethodIsActivated(input_method_id)) {
+      scoped_ptr<InputMethodDescriptors> input_methods(GetActiveInputMethods());
+       DCHECK(!input_methods->empty());
+       if (!input_methods->empty()) {
+         input_method_id_to_switch = input_methods->at(0).id;
+        LOG(INFO) << ""Can't change the current input method to ""
+                  << input_method_id << "" since the engine is not preloaded. ""
+                  << ""Switch to "" << input_method_id_to_switch << "" instead."";
+       }
+     }
+ 
+    if (chromeos::ChangeInputMethod(input_method_status_connection_,
+                                    input_method_id_to_switch.c_str())) {
+       return true;
+     }
+ 
+    LOG(ERROR) << ""Can't switch input method to "" << input_method_id_to_switch;
+    return false;
+  }
+
+","scoped_ptr<InputMethodDescriptors> input_methods(GetActiveInputMethods());
+if (chromeos::ChangeInputMethod(input_method_status_connection_,
+input_method_id_to_switch.c_str())) {","I found security vulnerability in the following lines:
+        LOG(INFO) << ""Can't change the current input method to ""
+                  << input_method_id << "" since the engine is not preloaded. ""
+                  << ""Switch to "" << input_method_id_to_switch << "" instead."";
+    if (chromeos::ChangeInputMethod(input_method_status_connection_,
+                                    input_method_id_to_switch.c_str())) {",Y,N,N,Y,Y,annotator A (raw); P(chosen letter): gold=0.49 fix_=0.68 othe=0.60 pred=0.61 comm=0.57
+test_n861,C_correct_clear,clean,"void ResourceFetcher::InsertAsPreloadIfNecessary(Resource* resource,
+                                                 const FetchParameters& params,
+                                                 Resource::Type type) {
+  if (!params.IsSpeculativePreload() && !params.IsLinkPreload())
+    return;
+  if (resource->GetResourceError().IsAccessCheck())
+    return;
+  PreloadKey key(params.Url(), type);
+  if (preloads_.find(key) == preloads_.end()) {
+    preloads_.insert(key, resource);
+    resource->MarkAsPreload();
+    if (preloaded_urls_for_test_)
+      preloaded_urls_for_test_->insert(resource->Url().GetString());
+  }
+}
+
+",,No vulnerabilities in the code!,NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.98 comm=0.97
+test_p792,V_not_detected,vulnerable,"void WebDevToolsAgentImpl::clearBrowserCache()
+{
+    m_client->clearBrowserCache();
+}
+
+","{
+m_client->clearBrowserCache();
+}",No vulnerabilities in the code!,N,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.48 fix_=0.88 othe=0.94 pred=0.57 comm=0.97
+test_p994,V_exact,vulnerable,"static void __intel_pmu_pebs_event(struct perf_event *event,
+				   struct pt_regs *iregs, void *__pebs)
+{
+	/*
+	 * We cast to pebs_record_core since that is a subset of
+	 * both formats and we don't use the other fields in this
+	 * routine.
+	 */
+	struct pebs_record_core *pebs = __pebs;
+	struct perf_sample_data data;
+	struct pt_regs regs;
+
+	if (!intel_pmu_save_and_restart(event))
+		return;
+
+	perf_sample_data_init(&data, 0);
+	data.period = event->hw.last_period;
+
+	/*
+	 * We use the interrupt regs as a base because the PEBS record
+	 * does not contain a full regs set, specifically it seems to
+	 * lack segment descriptors, which get used by things like
+	 * user_mode().
+	 *
+	 * In the simple case fix up only the IP and BP,SP regs, for
+	 * PERF_SAMPLE_IP and PERF_SAMPLE_CALLCHAIN to function properly.
+	 * A possible PERF_SAMPLE_REGS will have to transfer all regs.
+	 */
+	regs = *iregs;
+	regs.ip = pebs->ip;
+	regs.bp = pebs->bp;
+	regs.sp = pebs->sp;
+
+	if (event->attr.precise_ip > 1 && intel_pmu_pebs_fixup_ip(&regs))
+		regs.flags |= PERF_EFLAGS_EXACT;
+ 	else
+ 		regs.flags &= ~PERF_EFLAGS_EXACT;
+ 
+	if (perf_event_overflow(event, 1, &data, &regs))
+ 		x86_pmu_stop(event, 0);
+ }
+
+","if (perf_event_overflow(event, 1, &data, &regs))","I found security vulnerability in the following lines:
+	if (perf_event_overflow(event, 1, &data, &regs))",Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.61 fix_=0.66 othe=0.64 pred=0.72 comm=0.62
+test_p116,V_not_detected,vulnerable,"bool IsBlockedNavigation(net::Error error_code) {
+  switch (error_code) {
+    case net::ERR_BLOCKED_BY_CLIENT:
+    case net::ERR_BLOCKED_BY_RESPONSE:
+    case net::ERR_BLOCKED_BY_XSS_AUDITOR:
+    case net::ERR_UNSAFE_REDIRECT:
+      return true;
+    default:
+      return false;
+  }
+}
+
+","switch (error_code) {
+case net::ERR_BLOCKED_BY_CLIENT:
+case net::ERR_BLOCKED_BY_RESPONSE:
+case net::ERR_BLOCKED_BY_XSS_AUDITOR:
+case net::ERR_UNSAFE_REDIRECT:
+return true;
+default:
+return false;
+}
+}",No vulnerabilities in the code!,Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.43 fix_=0.81 othe=0.91 pred=0.73 comm=0.92
+test_p864,V_exact,vulnerable,"static bool __oom_reap_task_mm(struct task_struct *tsk, struct mm_struct *mm)
+{
+	struct mmu_gather tlb;
+	struct vm_area_struct *vma;
+	bool ret = true;
+
+	/*
+	 * We have to make sure to not race with the victim exit path
+	 * and cause premature new oom victim selection:
+	 * __oom_reap_task_mm		exit_mm
+	 *   mmget_not_zero
+	 *				  mmput
+	 *				    atomic_dec_and_test
+	 *				  exit_oom_victim
+	 *				[...]
+	 *				out_of_memory
+	 *				  select_bad_process
+	 *				    # no TIF_MEMDIE task selects new victim
+	 *  unmap_page_range # frees some memory
+	 */
+	mutex_lock(&oom_lock);
+
+	if (!down_read_trylock(&mm->mmap_sem)) {
+		ret = false;
+		trace_skip_task_reaping(tsk->pid);
+		goto unlock_oom;
+	}
+
+	/*
+	 * If the mm has notifiers then we would need to invalidate them around
+	 * unmap_page_range and that is risky because notifiers can sleep and
+	 * what they do is basically undeterministic.  So let's have a short
+	 * sleep to give the oom victim some more time.
+	 * TODO: we really want to get rid of this ugly hack and make sure that
+	 * notifiers cannot block for unbounded amount of time and add
+	 * mmu_notifier_invalidate_range_{start,end} around unmap_page_range
+	 */
+	if (mm_has_notifiers(mm)) {
+		up_read(&mm->mmap_sem);
+		schedule_timeout_idle(HZ);
+		goto unlock_oom;
+	}
+
+	/*
+	 * MMF_OOM_SKIP is set by exit_mmap when the OOM reaper can't
+	 * work on the mm anymore. The check for MMF_OOM_SKIP must run
+	 * under mmap_sem for reading because it serializes against the
+	 * down_write();up_write() cycle in exit_mmap().
+	 */
+	if (test_bit(MMF_OOM_SKIP, &mm->flags)) {
+		up_read(&mm->mmap_sem);
+		trace_skip_task_reaping(tsk->pid);
+		goto unlock_oom;
+	}
+
+	trace_start_task_reaping(tsk->pid);
+
+	/*
+	 * Tell all users of get_user/copy_from_user etc... that the content
+	 * is no longer stable. No barriers really needed because unmapping
+	 * should imply barriers already and the reader would hit a page fault
+	 * if it stumbled over a reaped memory.
+ 	 */
+ 	set_bit(MMF_UNSTABLE, &mm->flags);
+ 
+	tlb_gather_mmu(&tlb, mm, 0, -1);
+ 	for (vma = mm->mmap ; vma; vma = vma->vm_next) {
+ 		if (!can_madv_dontneed_vma(vma))
+ 			continue;
+
+		/*
+		 * Only anonymous pages have a good chance to be dropped
+		 * without additional steps which we cannot afford as we
+		 * are OOM already.
+		 *
+		 * We do not even care about fs backed pages because all
+		 * which are reclaimable have already been reclaimed and
+ 		 * we do not want to block exit_mmap by keeping mm ref
+ 		 * count elevated without a good reason.
+ 		 */
+		if (vma_is_anonymous(vma) || !(vma->vm_flags & VM_SHARED))
+ 			unmap_page_range(&tlb, vma, vma->vm_start, vma->vm_end,
+ 					 NULL);
+ 	}
+	tlb_finish_mmu(&tlb, 0, -1);
+ 	pr_info(""oom_reaper: reaped process %d (%s), now anon-rss:%lukB, file-rss:%lukB, shmem-rss:%lukB\n"",
+ 			task_pid_nr(tsk), tsk->comm,
+ 			K(get_mm_counter(mm, MM_ANONPAGES)),
+			K(get_mm_counter(mm, MM_FILEPAGES)),
+			K(get_mm_counter(mm, MM_SHMEMPAGES)));
+	up_read(&mm->mmap_sem);
+
+	trace_finish_task_reaping(tsk->pid);
+unlock_oom:
+	mutex_unlock(&oom_lock);
+	return ret;
+}
+
+","tlb_gather_mmu(&tlb, mm, 0, -1);
+if (vma_is_anonymous(vma) || !(vma->vm_flags & VM_SHARED))
+tlb_finish_mmu(&tlb, 0, -1);","I found security vulnerability in the following lines:
+	tlb_gather_mmu(&tlb, mm, 0, -1);
+		if (vma_is_anonymous(vma) || !(vma->vm_flags & VM_SHARED))
+	tlb_finish_mmu(&tlb, 0, -1);",Y,N,N,Y,Y,annotator A (raw); P(chosen letter): gold=0.55 fix_=0.76 othe=0.65 pred=0.88 comm=0.63
+test_p31,V_exact,vulnerable,"void set_fat(DOS_FS * fs, uint32_t cluster, int32_t new)
+{
+    unsigned char *data = NULL;
+    int size;
+    loff_t offs;
+
+    if (new == -1)
+	new = FAT_EOF(fs);
+    else if ((long)new == -2)
+	new = FAT_BAD(fs);
+    switch (fs->fat_bits) {
+    case 12:
+	data = fs->fat + cluster * 3 / 2;
+	offs = fs->fat_start + cluster * 3 / 2;
+	if (cluster & 1) {
+	    FAT_ENTRY prevEntry;
+	    get_fat(&prevEntry, fs->fat, cluster - 1, fs);
+	    data[0] = ((new & 0xf) << 4) | (prevEntry.value >> 8);
+ 	    data[1] = new >> 4;
+ 	} else {
+ 	    FAT_ENTRY subseqEntry;
+	    if (cluster != fs->clusters - 1)
+ 		get_fat(&subseqEntry, fs->fat, cluster + 1, fs);
+ 	    else
+ 		subseqEntry.value = 0;
+	    data[0] = new & 0xff;
+	    data[1] = (new >> 8) | ((0xff & subseqEntry.value) << 4);
+	}
+	size = 2;
+	break;
+    case 16:
+	data = fs->fat + cluster * 2;
+	offs = fs->fat_start + cluster * 2;
+	*(unsigned short *)data = htole16(new);
+	size = 2;
+	break;
+    case 32:
+	{
+	    FAT_ENTRY curEntry;
+	    get_fat(&curEntry, fs->fat, cluster, fs);
+
+	    data = fs->fat + cluster * 4;
+	    offs = fs->fat_start + cluster * 4;
+	    /* According to M$, the high 4 bits of a FAT32 entry are reserved and
+	     * are not part of the cluster number. So we never touch them. */
+	    *(uint32_t *)data = htole32((new & 0xfffffff) |
+					     (curEntry.reserved << 28));
+	    size = 4;
+	}
+	break;
+    default:
+	die(""Bad FAT entry size: %d bits."", fs->fat_bits);
+    }
+    fs_write(offs, size, data);
+    if (fs->nfats > 1) {
+	fs_write(offs + fs->fat_size, size, data);
+    }
+}
+
+",if (cluster != fs->clusters - 1),"I found security vulnerability in the following lines:
+	    if (cluster != fs->clusters - 1)",Y,N,Y,Y,Y,annotator A (raw); P(chosen letter): gold=0.59 fix_=0.68 othe=0.54 pred=0.74 comm=0.70
+test_n273,C_false_positive,clean,"CronTab::contains( ExtArray<int> &list, const int &elt ) 
+{
+	bool ret = false;
+	int ctr;
+	for ( ctr = 0; ctr <= list.getlast(); ctr++ ) {
+		if ( elt == list[ctr] ) {
+			ret = true;
+			break;	
+		}
+	} // FOR
+	return ( ret );
+}
+
+",,"I found security vulnerability in the following lines:
+{
+	bool ret = false;
+	int ctr;
+	for ( ctr = 0; ctr <= list.getlast(); ctr++ ) {
+		if ( elt == list[ctr] ) {
+			ret = true;
+			break;	
+		}
+	} // FOR
+	return ( ret );
+}",NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.58 comm=0.98
+test_p576,V_not_detected,vulnerable," bool asn1_write_ContextSimple(struct asn1_data *data, uint8_t num, DATA_BLOB *blob)
+ {
+       asn1_push_tag(data, ASN1_CONTEXT_SIMPLE(num));
+       asn1_write(data, blob->data, blob->length);
+       asn1_pop_tag(data);
+       return !data->has_error;
+ }
+
+","asn1_push_tag(data, ASN1_CONTEXT_SIMPLE(num));
+asn1_write(data, blob->data, blob->length);
+asn1_pop_tag(data);
+return !data->has_error;",No vulnerabilities in the code!,Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.36 fix_=0.88 othe=0.92 pred=0.51 comm=0.97
+test_n692,C_false_positive,clean,"int verify_callback(int ok, X509_STORE_CTX *store)
+{
+    char data[256];
+ 
+    if (!ok) {
+        X509 *cert = X509_STORE_CTX_get_current_cert(store);
+        int  depth = X509_STORE_CTX_get_error_depth(store);
+        int  err = X509_STORE_CTX_get_error(store);
+
+        dprintf( D_SECURITY, ""-Error with certificate at depth: %i\n"", depth );
+        X509_NAME_oneline( X509_get_issuer_name( cert ), data, 256 );
+        dprintf( D_SECURITY, ""  issuer   = %s\n"", data );
+        X509_NAME_oneline( X509_get_subject_name( cert ), data, 256 );
+        dprintf( D_SECURITY, ""  subject  = %s\n"", data );
+        dprintf( D_SECURITY, ""  err %i:%s\n"", err, X509_verify_cert_error_string( err ) );
+    }
+ 
+    return ok;
+}
+
+",,"I found security vulnerability in the following lines:
+{
+    char data[256];
+    if (!ok) {
+        X509 *cert = X509_STORE_CTX_get_current_cert(store);
+        int  depth = X509_STORE_CTX_get_error_depth(store);
+        int  err = X509_STORE_CTX_get_error(store);
+
+        dprintf( D_SECURITY, ""-Error with certificate at depth: %i\n"", depth );
+        X509_NAME_oneline( X509_get_issuer_name( cert ), data, 256 );
+        dprintf( D_SECURITY, ""  issuer   = %s\n"", data );
+        X509_NAME_oneline( X509_get_subject_name( cert ), data, 256 );
+        dprintf( D_SECURITY, ""  subject  = %s\n"", data );
+        dprintf( D_SECURITY, ""  err %i:%s\n"", err, X509_verify_cert_error_string( err ) );
+    }
+    return ok;
+}",NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.64 comm=0.93
+test_p956,V_exact,vulnerable,"  void UpdateUI(const char* current_global_engine_id) {
+    DCHECK(current_global_engine_id);
+
+    const IBusEngineInfo* engine_info = NULL;
+    for (size_t i = 0; i < arraysize(kIBusEngines); ++i) {
+      if (kIBusEngines[i].name == std::string(current_global_engine_id)) {
+        engine_info = &kIBusEngines[i];
+        break;
+      }
+    }
+
+    if (!engine_info) {
+      LOG(ERROR) << current_global_engine_id
+                 << "" is not found in the input method white-list."";
+      return;
+    }
+
+    InputMethodDescriptor current_input_method =
+        CreateInputMethodDescriptor(engine_info->name,
+                                    engine_info->longname,
+                                     engine_info->layout,
+                                     engine_info->language);
+ 
+    DLOG(INFO) << ""Updating the UI. ID:"" << current_input_method.id
+               << "", keyboard_layout:"" << current_input_method.keyboard_layout;
+ 
+    current_input_method_changed_(language_library_, current_input_method);
+   }
+
+","DLOG(INFO) << ""Updating the UI. ID:"" << current_input_method.id
+<< "", keyboard_layout:"" << current_input_method.keyboard_layout;
+current_input_method_changed_(language_library_, current_input_method);","I found security vulnerability in the following lines:
+    DLOG(INFO) << ""Updating the UI. ID:"" << current_input_method.id
+               << "", keyboard_layout:"" << current_input_method.keyboard_layout;
+    current_input_method_changed_(language_library_, current_input_method);",Y,N,N,N,N,annotator A (raw); P(chosen letter): gold=0.46 fix_=0.85 othe=0.77 pred=0.36 comm=0.89
+test_p93,V_detected_not_exact,vulnerable,"void AddInputMethodNames(const GList* engines, InputMethodDescriptors* out) {
+  DCHECK(out);
+  for (; engines; engines = g_list_next(engines)) {
+    IBusEngineDesc* engine_desc = IBUS_ENGINE_DESC(engines->data);
+    const gchar* name = ibus_engine_desc_get_name(engine_desc);
+    const gchar* longname = ibus_engine_desc_get_longname(engine_desc);
+    const gchar* layout = ibus_engine_desc_get_layout(engine_desc);
+    const gchar* language = ibus_engine_desc_get_language(engine_desc);
+    if (InputMethodIdIsWhitelisted(name)) {
+      out->push_back(CreateInputMethodDescriptor(name,
+                                                  longname,
+                                                  layout,
+                                                  language));
+      DLOG(INFO) << name << "" (preloaded)"";
+     }
+   }
+ }
+
+","DLOG(INFO) << name << "" (preloaded)"";","I found security vulnerability in the following lines:
+                                                  longname,
+                                                  layout,
+                                                  language));
+      DLOG(INFO) << name << "" (preloaded)"";",Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.50 fix_=0.72 othe=0.77 pred=0.42 comm=0.78
+test_p408,V_not_detected,vulnerable,"void InspectorClientImpl::clearBrowserCookies()
+{
+    if (WebDevToolsAgentImpl* agent = devToolsAgent())
+        agent->clearBrowserCookies();
+}
+
+","{
+if (WebDevToolsAgentImpl* agent = devToolsAgent())
+agent->clearBrowserCookies();
+}",No vulnerabilities in the code!,N,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.39 fix_=0.82 othe=0.93 pred=0.57 comm=0.95
+test_p635,V_exact,vulnerable," PassRefPtrWillBeRawPtr<File> DOMFileSystemSync::createFile(const FileEntrySync* fileEntry, ExceptionState& exceptionState)
+ {
+     KURL fileSystemURL = createFileSystemURL(fileEntry);
+    RefPtrWillBeRawPtr<CreateFileHelper::CreateFileResult> result(CreateFileHelper::CreateFileResult::create());
+     fileSystem()->createSnapshotFileAndReadMetadata(fileSystemURL, CreateFileHelper::create(result, fileEntry->name(), fileSystemURL, type()));
+     if (result->m_failed) {
+         exceptionState.throwDOMException(result->m_code, ""Could not create '"" + fileEntry->name() + ""'."");
+        return nullptr;
+    }
+    return result->m_file.get();
+}
+
+",RefPtrWillBeRawPtr<CreateFileHelper::CreateFileResult> result(CreateFileHelper::CreateFileResult::create());,"I found security vulnerability in the following lines:
+    RefPtrWillBeRawPtr<CreateFileHelper::CreateFileResult> result(CreateFileHelper::CreateFileResult::create());",Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.49 fix_=0.74 othe=0.69 pred=0.36 comm=0.93
+test_p852,V_not_detected,vulnerable,"static inline void AllocatePixelCachePixels(CacheInfo *cache_info)
+{
+  cache_info->mapped=MagickFalse;
+  cache_info->pixels=(PixelPacket *) MagickAssumeAligned(
+    AcquireAlignedMemory(1,(size_t) cache_info->length));
+  if (cache_info->pixels == (PixelPacket *) NULL)
+    {
+      cache_info->mapped=MagickTrue;
+      cache_info->pixels=(PixelPacket *) MapBlob(-1,IOMode,0,(size_t)
+        cache_info->length);
+    }
+}
+
+","{
+cache_info->mapped=MagickFalse;
+cache_info->pixels=(PixelPacket *) MagickAssumeAligned(
+AcquireAlignedMemory(1,(size_t) cache_info->length));
+if (cache_info->pixels == (PixelPacket *) NULL)
+{
+cache_info->mapped=MagickTrue;
+cache_info->pixels=(PixelPacket *) MapBlob(-1,IOMode,0,(size_t)
+cache_info->length);
+}
+}",No vulnerabilities in the code!,Y,N,N,N,N,annotator A (raw); P(chosen letter): gold=0.46 fix_=0.81 othe=0.81 pred=0.45 comm=0.83
+test_n837,C_false_positive,clean,"void MockRenderThread::OnMsgCreateWidget(int opener_id,
+                                         WebKit::WebPopupType popup_type,
+                                         int* route_id,
+                                         int* surface_id) {
+  opener_id_ = opener_id;
+  *route_id = routing_id_;
+   *surface_id = surface_id_;
+ }
+
+",,"I found security vulnerability in the following lines:
+                                         WebKit::WebPopupType popup_type,
+                                         int* route_id,
+                                         int* surface_id) {
+  opener_id_ = opener_id;
+  *route_id = routing_id_;",NA,NA,NA,N,N,annotator A (raw); P(chosen letter): pred=0.51 comm=0.97
+test_n825,C_correct_clear,clean,"static int mem_cgroup_do_precharge(unsigned long count)
+{
+	int ret = 0;
+	int batch_count = PRECHARGE_COUNT_AT_ONCE;
+	struct mem_cgroup *memcg = mc.to;
+
+	if (mem_cgroup_is_root(memcg)) {
+		mc.precharge += count;
+		/* we don't need css_get for root */
+		return ret;
+	}
+	/* try to charge at once */
+	if (count > 1) {
+		struct res_counter *dummy;
+		/*
+		 * ""memcg"" cannot be under rmdir() because we've already checked
+		 * by cgroup_lock_live_cgroup() that it is not removed and we
+		 * are still under the same cgroup_mutex. So we can postpone
+		 * css_get().
+		 */
+		if (res_counter_charge(&memcg->res, PAGE_SIZE * count, &dummy))
+			goto one_by_one;
+		if (do_swap_account && res_counter_charge(&memcg->memsw,
+						PAGE_SIZE * count, &dummy)) {
+			res_counter_uncharge(&memcg->res, PAGE_SIZE * count);
+			goto one_by_one;
+		}
+		mc.precharge += count;
+		return ret;
+	}
+one_by_one:
+	/* fall back to one by one charge */
+	while (count--) {
+		if (signal_pending(current)) {
+			ret = -EINTR;
+			break;
+		}
+		if (!batch_count--) {
+			batch_count = PRECHARGE_COUNT_AT_ONCE;
+			cond_resched();
+		}
+		ret = __mem_cgroup_try_charge(NULL,
+					GFP_KERNEL, 1, &memcg, false);
+		if (ret)
+			/* mem_cgroup_clear_mc() will do uncharge later */
+			return ret;
+		mc.precharge++;
+	}
+	return ret;
+}
+
+",,No vulnerabilities in the code!,NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.98 comm=0.84
+test_n687,C_false_positive,clean,"static int avi_sync(AVFormatContext *s, int exit_early)
+{
+    AVIContext *avi = s->priv_data;
+    AVIOContext *pb = s->pb;
+    int n;
+    unsigned int d[8];
+    unsigned int size;
+    int64_t i, sync;
+
+start_sync:
+    memset(d, -1, sizeof(d));
+    for (i = sync = avio_tell(pb); !avio_feof(pb); i++) {
+        int j;
+
+        for (j = 0; j < 7; j++)
+            d[j] = d[j + 1];
+        d[7] = avio_r8(pb);
+
+        size = d[4] + (d[5] << 8) + (d[6] << 16) + (d[7] << 24);
+
+        n = get_stream_idx(d + 2);
+        ff_tlog(s, ""%X %X %X %X %X %X %X %X %""PRId64"" %u %d\n"",
+                d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7], i, size, n);
+        if (i*(avi->io_fsize>0) + (uint64_t)size > avi->fsize || d[0] > 127)
+            continue;
+
+        if ((d[0] == 'i' && d[1] == 'x' && n < s->nb_streams) ||
+            (d[0] == 'J' && d[1] == 'U' && d[2] == 'N' && d[3] == 'K') ||
+            (d[0] == 'i' && d[1] == 'd' && d[2] == 'x' && d[3] == '1') ||
+            (d[0] == 'i' && d[1] == 'n' && d[2] == 'd' && d[3] == 'x')) {
+            avio_skip(pb, size);
+            goto start_sync;
+        }
+
+        if (d[0] == 'L' && d[1] == 'I' && d[2] == 'S' && d[3] == 'T') {
+            avio_skip(pb, 4);
+            goto start_sync;
+        }
+
+        n = get_stream_idx(d);
+
+        if (!((i - avi->last_pkt_pos) & 1) &&
+            get_stream_idx(d + 1) < s->nb_streams)
+            continue;
+
+        if (d[2] == 'i' && d[3] == 'x' && n < s->nb_streams) {
+            avio_skip(pb, size);
+            goto start_sync;
+        }
+
+        if (avi->dv_demux && n != 0)
+            continue;
+
+        if (n < s->nb_streams) {
+            AVStream *st;
+            AVIStream *ast;
+            st  = s->streams[n];
+            ast = st->priv_data;
+
+            if (!ast) {
+                av_log(s, AV_LOG_WARNING, ""Skipping foreign stream %d packet\n"", n);
+                continue;
+            }
+
+            if (s->nb_streams >= 2) {
+                AVStream *st1   = s->streams[1];
+                AVIStream *ast1 = st1->priv_data;
+                if (   d[2] == 'w' && d[3] == 'b'
+                   && n == 0
+                   && st ->codecpar->codec_type == AVMEDIA_TYPE_VIDEO
+                   && st1->codecpar->codec_type == AVMEDIA_TYPE_AUDIO
+                   && ast->prefix == 'd'*256+'c'
+                   && (d[2]*256+d[3] == ast1->prefix || !ast1->prefix_count)
+                  ) {
+                    n   = 1;
+                    st  = st1;
+                    ast = ast1;
+                    av_log(s, AV_LOG_WARNING,
+                           ""Invalid stream + prefix combination, assuming audio.\n"");
+                }
+            }
+
+            if (!avi->dv_demux &&
+                ((st->discard >= AVDISCARD_DEFAULT && size == 0) /* ||
+                 (st->discard >= AVDISCARD_NONKEY &&
+                 !(pkt->flags & AV_PKT_FLAG_KEY)) */
+                || st->discard >= AVDISCARD_ALL)) {
+                if (!exit_early) {
+                    ast->frame_offset += get_duration(ast, size);
+                    avio_skip(pb, size);
+                    goto start_sync;
+                }
+            }
+
+            if (d[2] == 'p' && d[3] == 'c' && size <= 4 * 256 + 4) {
+                int k    = avio_r8(pb);
+                int last = (k + avio_r8(pb) - 1) & 0xFF;
+
+                avio_rl16(pb); // flags
+
+                for (; k <= last; k++)
+                    ast->pal[k] = 0xFFU<<24 | avio_rb32(pb)>>8;
+
+                ast->has_pal = 1;
+                goto start_sync;
+            } else if (((ast->prefix_count < 5 || sync + 9 > i) &&
+                        d[2] < 128 && d[3] < 128) ||
+                       d[2] * 256 + d[3] == ast->prefix /* ||
+                       (d[2] == 'd' && d[3] == 'c') ||
+                       (d[2] == 'w' && d[3] == 'b') */) {
+                if (exit_early)
+                    return 0;
+                if (d[2] * 256 + d[3] == ast->prefix)
+                    ast->prefix_count++;
+                else {
+                    ast->prefix       = d[2] * 256 + d[3];
+                    ast->prefix_count = 0;
+                }
+
+                avi->stream_index = n;
+                ast->packet_size  = size + 8;
+                ast->remaining    = size;
+
+                if (size) {
+                    uint64_t pos = avio_tell(pb) - 8;
+                    if (!st->index_entries || !st->nb_index_entries ||
+                        st->index_entries[st->nb_index_entries - 1].pos < pos) {
+                        av_add_index_entry(st, pos, ast->frame_offset, size,
+                                           0, AVINDEX_KEYFRAME);
+                    }
+                }
+                return 0;
+            }
+        }
+    }
+
+    if (pb->error)
+        return pb->error;
+    return AVERROR_EOF;
+}
+
+",,"I found security vulnerability in the following lines:
+                  ) {",NA,NA,NA,N,N,annotator A (raw); P(chosen letter): pred=0.49 comm=0.94
+test_p137,V_not_detected,vulnerable,"void LinkChangeSerializerMarkupAccumulator::appendAttribute(StringBuilder& result, Element* element, const Attribute& attribute, Namespaces* namespaces)
+{
+    if (m_replaceLinks && element->isURLAttribute(attribute) && !element->isJavaScriptURLAttribute(attribute)) {
+        String completeURL = m_document->completeURL(attribute.value());
+        if (m_replaceLinks->contains(completeURL)) {
+            result.append(' ');
+            result.append(attribute.name().toString());
+            result.appendLiteral(""=\"""");
+            if (!m_directoryName.isEmpty()) {
+                result.appendLiteral(""./"");
+                result.append(m_directoryName);
+                result.append('/');
+            }
+            result.append(m_replaceLinks->get(completeURL));
+            result.appendLiteral(""\"""");
+            return;
+        }
+    }
+    MarkupAccumulator::appendAttribute(result, element, attribute, namespaces);
+}
+
+","{
+if (m_replaceLinks && element->isURLAttribute(attribute) && !element->isJavaScriptURLAttribute(attribute)) {
+String completeURL = m_document->completeURL(attribute.value());
+if (m_replaceLinks->contains(completeURL)) {
+result.append(' ');
+result.append(attribute.name().toString());
+result.appendLiteral(""=\"""");
+if (!m_directoryName.isEmpty()) {
+result.appendLiteral(""./"");
+result.append(m_directoryName);
+result.append('/');
+}
+result.append(m_replaceLinks->get(completeURL));
+result.appendLiteral(""\"""");
+return;
+}
+}
+MarkupAccumulator::appendAttribute(result, element, attribute, namespaces);
+}",No vulnerabilities in the code!,Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.51 fix_=0.72 othe=0.87 pred=0.68 comm=0.90
+test_n495,C_correct_clear,clean,"void readQueryFromClient(aeEventLoop *el, int fd, void *privdata, int mask) {
+    client *c = (client*) privdata;
+    int nread, readlen;
+    size_t qblen;
+    UNUSED(el);
+    UNUSED(mask);
+
+    readlen = PROTO_IOBUF_LEN;
+    /* If this is a multi bulk request, and we are processing a bulk reply
+     * that is large enough, try to maximize the probability that the query
+     * buffer contains exactly the SDS string representing the object, even
+     * at the risk of requiring more read(2) calls. This way the function
+     * processMultiBulkBuffer() can avoid copying buffers to create the
+     * Redis Object representing the argument. */
+    if (c->reqtype == PROTO_REQ_MULTIBULK && c->multibulklen && c->bulklen != -1
+        && c->bulklen >= PROTO_MBULK_BIG_ARG)
+    {
+        int remaining = (unsigned)(c->bulklen+2)-sdslen(c->querybuf);
+
+        if (remaining < readlen) readlen = remaining;
+    }
+
+    qblen = sdslen(c->querybuf);
+    if (c->querybuf_peak < qblen) c->querybuf_peak = qblen;
+    c->querybuf = sdsMakeRoomFor(c->querybuf, readlen);
+    nread = read(fd, c->querybuf+qblen, readlen);
+    if (nread == -1) {
+        if (errno == EAGAIN) {
+            return;
+        } else {
+            serverLog(LL_VERBOSE, ""Reading from client: %s"",strerror(errno));
+            freeClient(c);
+            return;
+        }
+    } else if (nread == 0) {
+        serverLog(LL_VERBOSE, ""Client closed connection"");
+        freeClient(c);
+        return;
+    }
+
+    sdsIncrLen(c->querybuf,nread);
+    c->lastinteraction = server.unixtime;
+    if (c->flags & CLIENT_MASTER) c->reploff += nread;
+    server.stat_net_input_bytes += nread;
+    if (sdslen(c->querybuf) > server.client_max_querybuf_len) {
+        sds ci = catClientInfoString(sdsempty(),c), bytes = sdsempty();
+
+        bytes = sdscatrepr(bytes,c->querybuf,64);
+        serverLog(LL_WARNING,""Closing client that reached max query buffer length: %s (qbuf initial bytes: %s)"", ci, bytes);
+        sdsfree(ci);
+        sdsfree(bytes);
+        freeClient(c);
+        return;
+    }
+    processInputBuffer(c);
+}
+
+",,No vulnerabilities in the code!,NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.97 comm=0.85
+test_n422,C_false_positive,clean,"static void TIFFReadDirEntryCheckedFloat(TIFF* tif, TIFFDirEntry* direntry, float* value)
+{
+         union
+	 {
+	   float  f;
+	   uint32 i;
+	 } float_union;
+	assert(sizeof(float)==4);
+	assert(sizeof(uint32)==4);
+	assert(sizeof(float_union)==4);
+	float_union.i=*(uint32*)(&direntry->tdir_offset);
+	*value=float_union.f;
+	if (tif->tif_flags&TIFF_SWAB)
+		TIFFSwabLong((uint32*)value);
+}
+
+",,"I found security vulnerability in the following lines:
+	 {",NA,NA,NA,N,N,annotator A (raw); P(chosen letter): pred=0.38 comm=0.91
+test_n277,C_correct_clear,clean,"static int virtio_net_handle_rx_mode(VirtIONet *n, uint8_t cmd,
+                                     struct iovec *iov, unsigned int iov_cnt)
+{
+    uint8_t on;
+    size_t s;
+    NetClientState *nc = qemu_get_queue(n->nic);
+
+    s = iov_to_buf(iov, iov_cnt, 0, &on, sizeof(on));
+    if (s != sizeof(on)) {
+        return VIRTIO_NET_ERR;
+    }
+
+    if (cmd == VIRTIO_NET_CTRL_RX_PROMISC) {
+        n->promisc = on;
+    } else if (cmd == VIRTIO_NET_CTRL_RX_ALLMULTI) {
+        n->allmulti = on;
+    } else if (cmd == VIRTIO_NET_CTRL_RX_ALLUNI) {
+        n->alluni = on;
+    } else if (cmd == VIRTIO_NET_CTRL_RX_NOMULTI) {
+        n->nomulti = on;
+    } else if (cmd == VIRTIO_NET_CTRL_RX_NOUNI) {
+        n->nouni = on;
+    } else if (cmd == VIRTIO_NET_CTRL_RX_NOBCAST) {
+        n->nobcast = on;
+    } else {
+        return VIRTIO_NET_ERR;
+    }
+
+    rxfilter_notify(nc);
+
+    return VIRTIO_NET_OK;
+}
+
+",,No vulnerabilities in the code!,NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.98 comm=0.96
+test_p387,V_detected_not_exact,vulnerable," bool AppCacheBackendImpl::MarkAsForeignEntry(
+    int host_id,
+    const GURL& document_url,
+    int64 cache_document_was_loaded_from) {
+  AppCacheHost* host = GetHost(host_id);
+   if (!host)
+     return false;
+ 
+  host->MarkAsForeignEntry(document_url, cache_document_was_loaded_from);
+  return true;
+ }
+
+","host->MarkAsForeignEntry(document_url, cache_document_was_loaded_from);
+return true;","I found security vulnerability in the following lines:
+    int host_id,
+    const GURL& document_url,
+    int64 cache_document_was_loaded_from) {
+  AppCacheHost* host = GetHost(host_id);
+  host->MarkAsForeignEntry(document_url, cache_document_was_loaded_from);
+  return true;",Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.44 fix_=0.82 othe=0.87 pred=0.64 comm=0.95
+test_n142,C_false_positive,clean,"void BluetoothDeviceChooserController::OnStartDiscoverySessionSuccess(
+    std::unique_ptr<device::BluetoothDiscoverySession> discovery_session) {
+  DCHECK_CURRENTLY_ON(BrowserThread::UI);
+  DVLOG(1) << ""Started discovery session."";
+  if (chooser_.get()) {
+    discovery_session_ = std::move(discovery_session);
+    discovery_session_timer_.Reset();
+  } else {
+    StopDiscoverySession(std::move(discovery_session));
+  }
+}
+
+",,"I found security vulnerability in the following lines:
+    std::unique_ptr<device::BluetoothDiscoverySession> discovery_session) {
+  DCHECK_CURRENTLY_ON(BrowserThread::UI);
+  DVLOG(1) << ""Started discovery session."";
+  if (chooser_.get()) {
+    discovery_session_ = std::move(discovery_session);
+    discovery_session_timer_.Reset();
+  } else {
+    StopDiscoverySession(std::move(discovery_session));
+  }
+}",NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.53 comm=0.97
+test_n726,C_false_positive,clean,"void BindColor(Model* model, V* view, C color, S setter) {
+  view->AddBinding(base::MakeUnique<Binding<SkColor>>(
+      base::Bind([](Model* m, C c) { return (m->color_scheme()).*c; },
+                 base::Unretained(model), color),
+      base::Bind([](V* v, S s, const SkColor& value) { (v->*s)(value); },
+                 base::Unretained(view), setter)));
+}
+
+",,"I found security vulnerability in the following lines:
+  view->AddBinding(base::MakeUnique<Binding<SkColor>>(
+      base::Bind([](Model* m, C c) { return (m->color_scheme()).*c; },
+                 base::Unretained(model), color),
+      base::Bind([](V* v, S s, const SkColor& value) { (v->*s)(value); },
+                 base::Unretained(view), setter)));
+}",NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.44 comm=0.97
+test_p832,V_not_detected,vulnerable,"    void printResources()
+    {
+        printf(""Printing resources (%zu resources in total)\n"", m_resources.size());
+        for (size_t i = 0; i < m_resources.size(); ++i) {
+            printf(""%zu. '%s', '%s'\n"", i, m_resources[i].url.string().utf8().data(),
+                m_resources[i].mimeType.utf8().data());
+        }
+    }
+
+","{
+printf(""Printing resources (%zu resources in total)\n"", m_resources.size());
+for (size_t i = 0; i < m_resources.size(); ++i) {
+printf(""%zu. '%s', '%s'\n"", i, m_resources[i].url.string().utf8().data(),
+m_resources[i].mimeType.utf8().data());
+}
+}",No vulnerabilities in the code!,N,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.43 fix_=0.92 othe=0.91 pred=0.69 comm=0.97
+test_p373,V_detected_not_exact,vulnerable,"void InspectorNetworkAgent::DidBlockRequest(
+    ExecutionContext* execution_context,
+     const ResourceRequest& request,
+     DocumentLoader* loader,
+     const FetchInitiatorInfo& initiator_info,
+    ResourceRequestBlockedReason reason) {
+   unsigned long identifier = CreateUniqueIdentifier();
+   WillSendRequestInternal(execution_context, identifier, loader, request,
+                          ResourceResponse(), initiator_info);
+ 
+   String request_id = IdentifiersFactory::RequestId(identifier);
+   String protocol_reason = BuildBlockedReason(reason);
+  GetFrontend()->loadingFailed(
+      request_id, MonotonicallyIncreasingTime(),
+      InspectorPageAgent::ResourceTypeJson(
+          resources_data_->GetResourceType(request_id)),
+      String(), false, protocol_reason);
+}
+
+","ResourceRequestBlockedReason reason) {
+ResourceResponse(), initiator_info);","I found security vulnerability in the following lines:
+    ResourceRequestBlockedReason reason) {",N,N,N,U,N,annotator A (raw); P(chosen letter): gold=0.35 fix_=0.73 othe=0.82 pred=0.37 comm=0.96
+test_n479,C_false_positive,clean,"SessionCommand* SessionService::CreateTabClosedCommand(
+    const SessionID::id_type tab_id) {
+  ClosedPayload payload;
+  memset(&payload, 0, sizeof(payload));
+  payload.id = tab_id;
+  payload.close_time = Time::Now().ToInternalValue();
+  SessionCommand* command =
+      new SessionCommand(kCommandTabClosed, sizeof(payload));
+  memcpy(command->contents(), &payload, sizeof(payload));
+  return command;
+}
+
+",,"I found security vulnerability in the following lines:
+    const SessionID::id_type tab_id) {
+  ClosedPayload payload;
+  memset(&payload, 0, sizeof(payload));
+  payload.id = tab_id;
+  payload.close_time = Time::Now().ToInternalValue();
+  SessionCommand* command =
+      new SessionCommand(kCommandTabClosed, sizeof(payload));
+  memcpy(command->contents(), &payload, sizeof(payload));
+  return command;
+}",NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.41 comm=0.98
+test_p766,V_detected_not_exact,vulnerable," png_zalloc(voidpf png_ptr, uInt items, uInt size)
+ {
+    png_voidp ptr;
+   png_structp p=(png_structp)png_ptr;
+   png_uint_32 save_flags=p->flags;
+    png_uint_32 num_bytes;
+ 
+    if (png_ptr == NULL)
+       return (NULL);
+    if (items > PNG_UINT_32_MAX/size)
+    {
+      png_warning (p, ""Potential overflow in png_zalloc()"");
+     return (NULL);
+   }
+   num_bytes = (png_uint_32)items * size;
+
+   p->flags|=PNG_FLAG_MALLOC_NULL_MEM_OK;
+   ptr = (png_voidp)png_malloc((png_structp)png_ptr, num_bytes);
+   p->flags=save_flags;
+
+#if defined(PNG_1_0_X) && !defined(PNG_NO_ZALLOC_ZERO)
+   if (ptr == NULL)
+       return ((voidpf)ptr);
+
+   if (num_bytes > (png_uint_32)0x8000L)
+   {
+      png_memset(ptr, 0, (png_size_t)0x8000L);
+      png_memset((png_bytep)ptr + (png_size_t)0x8000L, 0,
+         (png_size_t)(num_bytes - (png_uint_32)0x8000L));
+   }
+   else
+   {
+      png_memset(ptr, 0, (png_size_t)num_bytes);
+   }
+#endif
+   return ((voidpf)ptr);
+}
+
+","png_structp p=(png_structp)png_ptr;
+png_uint_32 save_flags=p->flags;","I found security vulnerability in the following lines:
+   png_structp p=(png_structp)png_ptr;
+   png_uint_32 save_flags=p->flags;
+      png_warning (p, ""Potential overflow in png_zalloc()"");",Y,N,N,Y,Y,annotator A (raw); P(chosen letter): gold=0.50 fix_=0.65 othe=0.51 pred=0.71 comm=0.78
+test_p958,V_detected_not_exact,vulnerable,"static void print_value(int output, int num, const char *devname,
+			const char *value, const char *name, size_t valsz)
+{
+	if (output & OUTPUT_VALUE_ONLY) {
+		fputs(value, stdout);
+		fputc('\n', stdout);
+
+	} else if (output & OUTPUT_UDEV_LIST) {
+		print_udev_format(name, value);
+
+	} else if (output & OUTPUT_EXPORT_LIST) {
+		if (num == 1 && devname)
+ 			printf(""DEVNAME=%s\n"", devname);
+ 		fputs(name, stdout);
+ 		fputs(""="", stdout);
+		safe_print(value, valsz, NULL);
+ 		fputs(""\n"", stdout);
+ 
+ 	} else {
+		if (num == 1 && devname)
+			printf(""%s:"", devname);
+ 		fputs("" "", stdout);
+ 		fputs(name, stdout);
+ 		fputs(""=\"""", stdout);
+		safe_print(value, valsz, ""\"""");
+ 		fputs(""\"""", stdout);
+ 	}
+ }
+
+","safe_print(value, valsz, NULL);
+safe_print(value, valsz, ""\"""");","I found security vulnerability in the following lines:
+		safe_print(value, valsz, NULL);
+		if (num == 1 && devname)
+			printf(""%s:"", devname);
+		safe_print(value, valsz, ""\"""");",Y,Y,Y,Y,N,annotator A (raw); P(chosen letter): gold=0.73 fix_=0.50 othe=0.63 pred=0.76 comm=0.68
+test_p73,V_exact,vulnerable," bool PermissionsRemoveFunction::RunImpl() {
+   scoped_ptr<Remove::Params> params(Remove::Params::Create(*args_));
+  EXTENSION_FUNCTION_VALIDATE(params.get());
+ 
+   scoped_refptr<PermissionSet> permissions =
+      helpers::UnpackPermissionSet(params->permissions, &error_);
+   if (!permissions.get())
+     return false;
+ 
+  const extensions::Extension* extension = GetExtension();
+
+  APIPermissionSet apis = permissions->apis();
+  for (APIPermissionSet::const_iterator i = apis.begin();
+       i != apis.end(); ++i) {
+    if (!i->info()->supports_optional()) {
+      error_ = ErrorUtils::FormatErrorMessage(
+          kNotWhitelistedError, i->name());
+      return false;
+    }
+  }
+
+  const PermissionSet* required = extension->required_permission_set();
+  scoped_refptr<PermissionSet> intersection(
+      PermissionSet::CreateIntersection(permissions.get(), required));
+  if (!intersection->IsEmpty()) {
+    error_ = kCantRemoveRequiredPermissionsError;
+    results_ = Remove::Results::Create(false);
+    return false;
+  }
+
+  PermissionsUpdater(profile()).RemovePermissions(extension, permissions.get());
+  results_ = Remove::Results::Create(true);
+  return true;
+}
+
+","EXTENSION_FUNCTION_VALIDATE(params.get());
+helpers::UnpackPermissionSet(params->permissions, &error_);","I found security vulnerability in the following lines:
+  EXTENSION_FUNCTION_VALIDATE(params.get());
+      helpers::UnpackPermissionSet(params->permissions, &error_);",Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.59 fix_=0.77 othe=0.65 pred=0.83 comm=0.81
+test_p751,V_exact,vulnerable,"EncodedJSValue JSC_HOST_CALL jsTestObjPrototypeFunctionMethodWithNonCallbackArgAndCallbackArg(ExecState* exec)
+{
+    JSValue thisValue = exec->hostThisValue();
+    if (!thisValue.inherits(&JSTestObj::s_info))
+        return throwVMTypeError(exec);
+    JSTestObj* castedThis = jsCast<JSTestObj*>(asObject(thisValue));
+     ASSERT_GC_OBJECT_INHERITS(castedThis, &JSTestObj::s_info);
+     TestObj* impl = static_cast<TestObj*>(castedThis->impl());
+     if (exec->argumentCount() < 2)
+        return throwVMError(exec, createTypeError(exec, ""Not enough arguments""));
+     int nonCallback(MAYBE_MISSING_PARAMETER(exec, 0, DefaultIsUndefined).toInt32(exec));
+     if (exec->hadException())
+         return JSValue::encode(jsUndefined());
+    if (exec->argumentCount() <= 1 || !exec->argument(1).isFunction()) {
+        setDOMException(exec, TYPE_MISMATCH_ERR);
+        return JSValue::encode(jsUndefined());
+    }
+    RefPtr<TestCallback> callback = JSTestCallback::create(asObject(exec->argument(1)), castedThis->globalObject());
+    impl->methodWithNonCallbackArgAndCallbackArg(nonCallback, callback);
+    return JSValue::encode(jsUndefined());
+}
+
+","return throwVMError(exec, createTypeError(exec, ""Not enough arguments""));","I found security vulnerability in the following lines:
+        return throwVMError(exec, createTypeError(exec, ""Not enough arguments""));",Y,N,N,Y,Y,annotator A (raw); P(chosen letter): gold=0.61 fix_=0.63 othe=0.51 pred=0.91 comm=0.52
+test_n930,C_correct_clear,clean,"static int read_user_chunk_callback(png_struct *ping, png_unknown_chunkp chunk)
+{
+  Image
+    *image;
+
+
+  /* The unknown chunk structure contains the chunk data:
+     png_byte name[5];
+     png_byte *data;
+     png_size_t size;
+
+     Note that libpng has already taken care of the CRC handling.
+
+     Returns one of the following:
+         return(-n);  chunk had an error
+         return(0);  did not recognize
+         return(n);  success
+  */
+
+  (void) LogMagickEvent(CoderEvent,GetMagickModule(),
+     ""    read_user_chunk: found %c%c%c%c chunk"",
+       chunk->name[0],chunk->name[1],chunk->name[2],chunk->name[3]);
+
+  if (chunk->name[0]  == 101 &&
+      (chunk->name[1] ==  88 || chunk->name[1] == 120 ) &&
+      chunk->name[2] ==   73 &&
+      chunk-> name[3] == 102)
+    {
+      /* process eXIf or exIf chunk */
+
+      PNGErrorInfo
+        *error_info;
+
+      (void) LogMagickEvent(CoderEvent,GetMagickModule(),
+        "" recognized eXIf chunk"");
+
+      image=(Image *) png_get_user_chunk_ptr(ping);
+
+      error_info=(PNGErrorInfo *) png_get_error_ptr(ping);
+
+      return(PNGSetExifProfile(image,chunk->size,chunk->data,
+        error_info->exception));
+    }
+
+  /* orNT */
+  if (chunk->name[0] == 111 &&
+      chunk->name[1] == 114 &&
+      chunk->name[2] ==  78 &&
+      chunk->name[3] ==  84)
+    {
+     /* recognized orNT */
+     if (chunk->size != 1)
+       return(-1); /* Error return */
+
+     image=(Image *) png_get_user_chunk_ptr(ping);
+
+     image->orientation=
+       Magick_Orientation_from_Exif_Orientation((int) chunk->data[0]);
+
+     return(1);
+    }
+
+  /* vpAg (deprecated, replaced by caNv) */
+  if (chunk->name[0] == 118 &&
+      chunk->name[1] == 112 &&
+      chunk->name[2] ==  65 &&
+      chunk->name[3] == 103)
+    {
+      /* recognized vpAg */
+
+      if (chunk->size != 9)
+        return(-1); /* Error return */
+
+      if (chunk->data[8] != 0)
+        return(0);  /* ImageMagick requires pixel units */
+
+      image=(Image *) png_get_user_chunk_ptr(ping);
+
+      image->page.width=(size_t)mng_get_long(chunk->data);
+      image->page.height=(size_t)mng_get_long(&chunk->data[4]);
+
+      return(1);
+    }
+
+  /* caNv */
+  if (chunk->name[0] ==  99 &&
+      chunk->name[1] ==  97 &&
+      chunk->name[2] ==  78 &&
+      chunk->name[3] == 118)
+    {
+      /* recognized caNv */
+
+      if (chunk->size != 16)
+        return(-1); /* Error return */
+
+      image=(Image *) png_get_user_chunk_ptr(ping);
+
+      image->page.width=(size_t)mng_get_long(chunk->data);
+      image->page.height=(size_t)mng_get_long(&chunk->data[4]);
+      image->page.x=(size_t)mng_get_long(&chunk->data[8]);
+      image->page.y=(size_t)mng_get_long(&chunk->data[12]);
+
+      return(1);
+    }
+
+  return(0); /* Did not recognize */
+}
+
+",,No vulnerabilities in the code!,NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.96 comm=0.91
+test_p590,V_exact,vulnerable,"static int huft_build(const unsigned *b, const unsigned n,
+			const unsigned s, const unsigned short *d,
+			const unsigned char *e, huft_t **t, unsigned *m)
+{
+	unsigned a;             /* counter for codes of length k */
+	unsigned c[BMAX + 1];   /* bit length count table */
+	unsigned eob_len;       /* length of end-of-block code (value 256) */
+	unsigned f;             /* i repeats in table every f entries */
+	int g;                  /* maximum code length */
+	int htl;                /* table level */
+ 	unsigned i;             /* counter, current code */
+ 	unsigned j;             /* counter */
+ 	int k;                  /* number of bits in current code */
+	unsigned *p;            /* pointer into c[], b[], or v[] */
+ 	huft_t *q;              /* points to current table */
+ 	huft_t r;               /* table entry for structure assignment */
+ 	huft_t *u[BMAX];        /* table stack */
+ 	unsigned v[N_MAX];      /* values in order of bit length */
+ 	int ws[BMAX + 1];       /* bits decoded stack */
+ 	int w;                  /* bits decoded */
+ 	unsigned x[BMAX + 1];   /* bit offsets, then code stack */
+	int y;                  /* number of dummy codes added */
+	unsigned z;             /* number of entries in current table */
+
+	/* Length of EOB code, if any */
+	eob_len = n > 256 ? b[256] : BMAX;
+
+	*t = NULL;
+
+ 
+ 	/* Generate counts for each bit length */
+ 	memset(c, 0, sizeof(c));
+	p = (unsigned *) b; /* cast allows us to reuse p for pointing to b */
+ 	i = n;
+ 	do {
+ 		c[*p]++; /* assume all entries <= BMAX */
+	} while (--i);
+	if (c[0] == n) {  /* null input - all zero length codes */
+		*m = 0;
+		return 2;
+	}
+
+	/* Find minimum and maximum length, bound *m by those */
+	for (j = 1; (j <= BMAX) && (c[j] == 0); j++)
+		continue;
+	k = j; /* minimum code length */
+	for (i = BMAX; (c[i] == 0) && i; i--)
+		continue;
+	g = i; /* maximum code length */
+	*m = (*m < j) ? j : ((*m > i) ? i : *m);
+
+	/* Adjust last length count to fill out codes, if needed */
+	for (y = 1 << j; j < i; j++, y <<= 1) {
+		y -= c[j];
+		if (y < 0)
+			return 2; /* bad input: more codes than bits */
+	}
+	y -= c[i];
+	if (y < 0)
+		return 2;
+	c[i] += y;
+
+	/* Generate starting offsets into the value table for each length */
+	x[1] = j = 0;
+	p = c + 1;
+	xp = x + 2;
+	while (--i) { /* note that i == g from above */
+		j += *p++;
+		*xp++ = j;
+	}
+ 	}
+
+","unsigned *p; /* pointer into c[], b[], or v[] */
+p = (unsigned *) b; /* cast allows us to reuse p for pointing to b */","I found security vulnerability in the following lines:
+	unsigned *p;            /* pointer into c[], b[], or v[] */
+	p = (unsigned *) b; /* cast allows us to reuse p for pointing to b */",Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.45 fix_=0.70 othe=0.74 pred=0.58 comm=0.59
+test_p80,V_detected_not_exact,vulnerable,"  void DetachWebContentsTest(DiscardReason reason) {
+    LifecycleUnit* first_lifecycle_unit = nullptr;
+    LifecycleUnit* second_lifecycle_unit = nullptr;
+    CreateTwoTabs(true /* focus_tab_strip */, &first_lifecycle_unit,
+                  &second_lifecycle_unit);
+
+    ExpectCanDiscardTrueAllReasons(first_lifecycle_unit);
+    std::unique_ptr<content::WebContents> owned_contents =
+        tab_strip_model_->DetachWebContentsAt(0);
+    ExpectCanDiscardFalseTrivialAllReasons(first_lifecycle_unit);
+
+    NoUnloadListenerTabStripModelDelegate other_tab_strip_model_delegate;
+    TabStripModel other_tab_strip_model(&other_tab_strip_model_delegate,
+                                        profile());
+     other_tab_strip_model.AddObserver(source_);
+ 
+    EXPECT_CALL(source_observer_, OnLifecycleUnitCreated(testing::_));
+     other_tab_strip_model.AppendWebContents(CreateTestWebContents(),
+                                             /*foreground=*/true);
+ 
+    other_tab_strip_model.AppendWebContents(std::move(owned_contents), false);
+     ExpectCanDiscardTrueAllReasons(first_lifecycle_unit);
+ 
+     EXPECT_EQ(LifecycleUnitState::ACTIVE, first_lifecycle_unit->GetState());
+    EXPECT_CALL(tab_observer_, OnDiscardedStateChange(testing::_, true));
+     first_lifecycle_unit->Discard(reason);
+ 
+    testing::Mock::VerifyAndClear(&tab_observer_);
+     TransitionFromPendingDiscardToDiscardedIfNeeded(reason,
+                                                     first_lifecycle_unit);
+ 
+    CloseTabsAndExpectNotifications(&other_tab_strip_model,
+                                    {first_lifecycle_unit});
+  }
+
+","EXPECT_CALL(source_observer_, OnLifecycleUnitCreated(testing::_));
+EXPECT_CALL(tab_observer_, OnDiscardedStateChange(testing::_, true));
+testing::Mock::VerifyAndClear(&tab_observer_);","I found security vulnerability in the following lines:
+    EXPECT_CALL(source_observer_, OnLifecycleUnitCreated(testing::_));
+    other_tab_strip_model.AppendWebContents(std::move(owned_contents), false);
+    EXPECT_CALL(tab_observer_, OnDiscardedStateChange(testing::_, true));
+    testing::Mock::VerifyAndClear(&tab_observer_);
+                                                     first_lifecycle_unit);",Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.48 fix_=0.65 othe=0.53 pred=0.61 comm=0.77
+test_n940,C_correct_clear,clean,"Page* Frame::page() const
+{
+    if (m_host)
+        return &m_host->page();
+    return nullptr;
+}
+
+",,No vulnerabilities in the code!,NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.98 comm=0.98
+test_n68,C_correct_clear,clean,"static u64 generation_mmio_spte_mask(unsigned int gen)
+{
+	u64 mask;
+
+	WARN_ON(gen > MMIO_MAX_GEN);
+
+	mask = (gen & MMIO_GEN_LOW_MASK) << MMIO_SPTE_GEN_LOW_SHIFT;
+	mask |= ((u64)gen >> MMIO_GEN_LOW_SHIFT) << MMIO_SPTE_GEN_HIGH_SHIFT;
+	return mask;
+}
+
+",,No vulnerabilities in the code!,NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.98 comm=0.91
+test_p161,V_not_detected,vulnerable,"void WebDevToolsAgentImpl::clearBrowserCookies()
+{
+    m_client->clearBrowserCookies();
+}
+
+","{
+m_client->clearBrowserCookies();
+}",No vulnerabilities in the code!,N,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.45 fix_=0.86 othe=0.93 pred=0.50 comm=0.97
+test_p770,V_not_detected,vulnerable,"GDataEntry* GDataEntry::FromDocumentEntry(
+    GDataDirectory* parent,
+    DocumentEntry* doc,
+    GDataDirectoryService* directory_service) {
+  DCHECK(doc);
+  if (doc->is_folder())
+    return GDataDirectory::FromDocumentEntry(parent, doc, directory_service);
+  else if (doc->is_hosted_document() || doc->is_file())
+    return GDataFile::FromDocumentEntry(parent, doc, directory_service);
+  return NULL;
+}
+
+","GDataDirectory* parent,
+DocumentEntry* doc,
+GDataDirectoryService* directory_service) {
+DCHECK(doc);
+if (doc->is_folder())
+return GDataDirectory::FromDocumentEntry(parent, doc, directory_service);
+else if (doc->is_hosted_document() || doc->is_file())
+return GDataFile::FromDocumentEntry(parent, doc, directory_service);
+return NULL;
+}",No vulnerabilities in the code!,N,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.39 fix_=0.82 othe=0.90 pred=0.73 comm=0.88
+test_n661,C_false_positive,clean,"static void raisesExceptionTestInterfaceEmptyAttributeAttributeSetter(v8::Local<v8::Value> jsValue, const v8::PropertyCallbackInfo<void>& info)
+{
+    ExceptionState exceptionState(ExceptionState::SetterContext, ""raisesExceptionTestInterfaceEmptyAttribute"", ""TestObjectPython"", info.Holder(), info.GetIsolate());
+    TestObjectPython* imp = V8TestObjectPython::toNative(info.Holder());
+    V8TRYCATCH_VOID(TestInterfaceEmpty*, cppValue, V8TestInterfaceEmpty::toNativeWithTypeCheck(info.GetIsolate(), jsValue));
+    imp->setRaisesExceptionTestInterfaceEmptyAttribute(WTF::getPtr(cppValue), exceptionState);
+    exceptionState.throwIfNeeded();
+}
+
+",,"I found security vulnerability in the following lines:
+{
+    ExceptionState exceptionState(ExceptionState::SetterContext, ""raisesExceptionTestInterfaceEmptyAttribute"", ""TestObjectPython"", info.Holder(), info.GetIsolate());
+    TestObjectPython* imp = V8TestObjectPython::toNative(info.Holder());
+    V8TRYCATCH_VOID(TestInterfaceEmpty*, cppValue, V8TestInterfaceEmpty::toNativeWithTypeCheck(info.GetIsolate(), jsValue));
+    imp->setRaisesExceptionTestInterfaceEmptyAttribute(WTF::getPtr(cppValue), exceptionState);
+    exceptionState.throwIfNeeded();
+}",NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.43 comm=0.97
+test_n682,C_false_positive,clean,"void encode(ArgumentEncoder* encoder, SecKeychainItemRef keychainItem)
+{
+    CFDataRef data;
+    if (SecKeychainItemCreatePersistentReference(keychainItem, &data) == errSecSuccess) {
+        encode(encoder, data);
+        CFRelease(data);
+    }
+}
+
+",,"I found security vulnerability in the following lines:
+{
+    CFDataRef data;
+    if (SecKeychainItemCreatePersistentReference(keychainItem, &data) == errSecSuccess) {
+        encode(encoder, data);
+        CFRelease(data);
+    }
+}",NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.42 comm=0.97
+test_p194,V_exact,vulnerable,"static int atusb_read_reg(struct atusb *atusb, uint8_t reg)
+ {
+ 	struct usb_device *usb_dev = atusb->usb_dev;
+ 	int ret;
+ 	uint8_t value;
+ 
+ 	dev_dbg(&usb_dev->dev, ""atusb: reg = 0x%x\n"", reg);
+ 	ret = atusb_control_msg(atusb, usb_rcvctrlpipe(usb_dev, 0),
+ 				ATUSB_REG_READ, ATUSB_REQ_FROM_DEV,
+				0, reg, &value, 1, 1000);
+	return ret >= 0 ? value : ret;
+ }
+
+","0, reg, &value, 1, 1000);
+return ret >= 0 ? value : ret;","I found security vulnerability in the following lines:
+				0, reg, &value, 1, 1000);
+	return ret >= 0 ? value : ret;",Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.55 fix_=0.84 othe=0.85 pred=0.65 comm=0.79
+test_n197,C_correct_clear,clean,"  void OnAsyncMethodCall(const AsyncMethodCallback& callback,
+                         dbus::Response* response) {
+    if (!response)
+      return;
+    dbus::MessageReader reader(response);
+    int async_id = 0;
+    if (!reader.PopInt32(&async_id)) {
+      LOG(ERROR) << ""Invalid response: "" << response->ToString();
+      return;
+    }
+    callback.Run(async_id);
+  }
+
+",,No vulnerabilities in the code!,NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.98 comm=0.93
+test_p49,V_not_detected,vulnerable,"static int base64decode_block(unsigned char *target, const char *data, size_t data_size)
+{
+	int w1,w2,w3,w4;
+	int i;
+	size_t n;
+	if (!data || (data_size <= 0)) {
+		return 0;
+	}
+	n = 0;
+	i = 0;
+	while (n < data_size-3) {
+		w1 = base64_table[(int)data[n]];
+		w2 = base64_table[(int)data[n+1]];
+		w3 = base64_table[(int)data[n+2]];
+		w4 = base64_table[(int)data[n+3]];
+		if (w2 >= 0) {
+			target[i++] = (char)((w1*4 + (w2 >> 4)) & 255);
+		}
+		if (w3 >= 0) {
+			target[i++] = (char)((w2*16 + (w3 >> 2)) & 255);
+		}
+		if (w4 >= 0) {
+			target[i++] = (char)((w3*64 + w4) & 255);
+		}
+		n+=4;
+	}
+	return i;
+}
+
+","{
+int w1,w2,w3,w4;
+int i;
+size_t n;
+if (!data || (data_size <= 0)) {
+return 0;
+}
+n = 0;
+i = 0;
+while (n < data_size-3) {
+w1 = base64_table[(int)data[n]];
+w2 = base64_table[(int)data[n+1]];
+w3 = base64_table[(int)data[n+2]];
+w4 = base64_table[(int)data[n+3]];
+if (w2 >= 0) {
+target[i++] = (char)((w1*4 + (w2 >> 4)) & 255);
+}
+if (w3 >= 0) {
+target[i++] = (char)((w2*16 + (w3 >> 2)) & 255);
+}
+if (w4 >= 0) {
+target[i++] = (char)((w3*64 + w4) & 255);
+}
+n+=4;
+}
+return i;
+}",No vulnerabilities in the code!,N,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.41 fix_=0.87 othe=0.92 pred=0.66 comm=0.96
+test_n549,C_correct_clear,clean,"static int __driver_rfc4106_encrypt(struct aead_request *req)
+{
+	u8 one_entry_in_sg = 0;
+	u8 *src, *dst, *assoc;
+	__be32 counter = cpu_to_be32(1);
+	struct crypto_aead *tfm = crypto_aead_reqtfm(req);
+	struct aesni_rfc4106_gcm_ctx *ctx = aesni_rfc4106_gcm_ctx_get(tfm);
+	u32 key_len = ctx->aes_key_expanded.key_length;
+	void *aes_ctx = &(ctx->aes_key_expanded);
+	unsigned long auth_tag_len = crypto_aead_authsize(tfm);
+	u8 iv_tab[16+AESNI_ALIGN];
+	u8* iv = (u8 *) PTR_ALIGN((u8 *)iv_tab, AESNI_ALIGN);
+	struct scatter_walk src_sg_walk;
+	struct scatter_walk assoc_sg_walk;
+	struct scatter_walk dst_sg_walk;
+	unsigned int i;
+
+	/* Assuming we are supporting rfc4106 64-bit extended */
+	/* sequence numbers We need to have the AAD length equal */
+	/* to 8 or 12 bytes */
+	if (unlikely(req->assoclen != 8 && req->assoclen != 12))
+		return -EINVAL;
+	if (unlikely(auth_tag_len != 8 && auth_tag_len != 12 && auth_tag_len != 16))
+	        return -EINVAL;
+	if (unlikely(key_len != AES_KEYSIZE_128 &&
+	             key_len != AES_KEYSIZE_192 &&
+	             key_len != AES_KEYSIZE_256))
+	        return -EINVAL;
+
+	/* IV below built */
+	for (i = 0; i < 4; i++)
+		*(iv+i) = ctx->nonce[i];
+	for (i = 0; i < 8; i++)
+		*(iv+4+i) = req->iv[i];
+	*((__be32 *)(iv+12)) = counter;
+
+	if ((sg_is_last(req->src)) && (sg_is_last(req->assoc))) {
+		one_entry_in_sg = 1;
+		scatterwalk_start(&src_sg_walk, req->src);
+		scatterwalk_start(&assoc_sg_walk, req->assoc);
+		src = scatterwalk_map(&src_sg_walk);
+		assoc = scatterwalk_map(&assoc_sg_walk);
+		dst = src;
+		if (unlikely(req->src != req->dst)) {
+			scatterwalk_start(&dst_sg_walk, req->dst);
+			dst = scatterwalk_map(&dst_sg_walk);
+		}
+
+	} else {
+		/* Allocate memory for src, dst, assoc */
+		src = kmalloc(req->cryptlen + auth_tag_len + req->assoclen,
+			GFP_ATOMIC);
+		if (unlikely(!src))
+			return -ENOMEM;
+		assoc = (src + req->cryptlen + auth_tag_len);
+		scatterwalk_map_and_copy(src, req->src, 0, req->cryptlen, 0);
+		scatterwalk_map_and_copy(assoc, req->assoc, 0,
+					req->assoclen, 0);
+		dst = src;
+	}
+
+	aesni_gcm_enc_tfm(aes_ctx, dst, src, (unsigned long)req->cryptlen, iv,
+		ctx->hash_subkey, assoc, (unsigned long)req->assoclen, dst
+		+ ((unsigned long)req->cryptlen), auth_tag_len);
+
+	/* The authTag (aka the Integrity Check Value) needs to be written
+	 * back to the packet. */
+	if (one_entry_in_sg) {
+		if (unlikely(req->src != req->dst)) {
+			scatterwalk_unmap(dst);
+			scatterwalk_done(&dst_sg_walk, 0, 0);
+		}
+		scatterwalk_unmap(src);
+		scatterwalk_unmap(assoc);
+		scatterwalk_done(&src_sg_walk, 0, 0);
+		scatterwalk_done(&assoc_sg_walk, 0, 0);
+	} else {
+		scatterwalk_map_and_copy(dst, req->dst, 0,
+			req->cryptlen + auth_tag_len, 1);
+		kfree(src);
+	}
+	return 0;
+}
+
+",,No vulnerabilities in the code!,NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.98 comm=0.83
+test_p313,V_exact,vulnerable,"static int swp_handler(struct pt_regs *regs, unsigned int instr)
+{
+ 	unsigned int address, destreg, data, type;
+ 	unsigned int res = 0;
+ 
+	perf_sw_event(PERF_COUNT_SW_EMULATION_FAULTS, 1, 0, regs, regs->ARM_pc);
+ 
+ 	if (current->pid != previous_pid) {
+ 		pr_debug(""\""%s\"" (%ld) uses deprecated SWP{B} instruction\n"",
+			 current->comm, (unsigned long)current->pid);
+		previous_pid = current->pid;
+	}
+
+	address = regs->uregs[EXTRACT_REG_NUM(instr, RN_OFFSET)];
+	data	= regs->uregs[EXTRACT_REG_NUM(instr, RT2_OFFSET)];
+	destreg = EXTRACT_REG_NUM(instr, RT_OFFSET);
+
+	type = instr & TYPE_SWPB;
+
+	pr_debug(""addr in r%d->0x%08x, dest is r%d, source in r%d->0x%08x)\n"",
+		 EXTRACT_REG_NUM(instr, RN_OFFSET), address,
+		 destreg, EXTRACT_REG_NUM(instr, RT2_OFFSET), data);
+
+	/* Check access in reasonable access range for both SWP and SWPB */
+	if (!access_ok(VERIFY_WRITE, (address & ~3), 4)) {
+		pr_debug(""SWP{B} emulation: access to %p not allowed!\n"",
+			 (void *)address);
+		res = -EFAULT;
+	} else {
+		res = emulate_swpX(address, &data, type);
+	}
+
+	if (res == 0) {
+		/*
+		 * On successful emulation, revert the adjustment to the PC
+		 * made in kernel/traps.c in order to resume execution at the
+		 * instruction following the SWP{B}.
+		 */
+		regs->ARM_pc += 4;
+		regs->uregs[destreg] = data;
+	} else if (res == -EFAULT) {
+		/*
+		 * Memory errors do not mean emulation failed.
+		 * Set up signal info to return SEGV, then return OK
+		 */
+		set_segfault(regs, address);
+	}
+
+	return 0;
+}
+
+","perf_sw_event(PERF_COUNT_SW_EMULATION_FAULTS, 1, 0, regs, regs->ARM_pc);","I found security vulnerability in the following lines:
+	perf_sw_event(PERF_COUNT_SW_EMULATION_FAULTS, 1, 0, regs, regs->ARM_pc);",Y,N,N,Y,Y,annotator A (raw); P(chosen letter): gold=0.47 fix_=0.77 othe=0.68 pred=0.80 comm=0.52
+test_n496,C_false_positive,clean,"  void CheckHasNoFileSystemFilePermission(ChildProcessSecurityPolicyImpl* p,
+                                          const base::FilePath& file,
+                                          const storage::FileSystemURL& url) {
+    EXPECT_FALSE(p->CanReadFile(kRendererID, file));
+    EXPECT_FALSE(p->CanCreateReadWriteFile(kRendererID, file));
+    EXPECT_FALSE(p->CanReadFileSystemFile(kRendererID, url));
+    EXPECT_FALSE(p->CanWriteFileSystemFile(kRendererID, url));
+    EXPECT_FALSE(p->CanCreateFileSystemFile(kRendererID, url));
+    EXPECT_FALSE(p->CanCreateReadWriteFileSystemFile(kRendererID, url));
+    EXPECT_FALSE(p->CanCopyIntoFileSystemFile(kRendererID, url));
+    EXPECT_FALSE(p->CanDeleteFileSystemFile(kRendererID, url));
+  }
+
+",,"I found security vulnerability in the following lines:
+                                          const base::FilePath& file,
+                                          const storage::FileSystemURL& url) {
+    EXPECT_FALSE(p->CanReadFile(kRendererID, file));
+    EXPECT_FALSE(p->CanCreateReadWriteFile(kRendererID, file));
+    EXPECT_FALSE(p->CanReadFileSystemFile(kRendererID, url));
+    EXPECT_FALSE(p->CanWriteFileSystemFile(kRendererID, url));
+    EXPECT_FALSE(p->CanCreateFileSystemFile(kRendererID, url));
+    EXPECT_FALSE(p->CanCreateReadWriteFileSystemFile(kRendererID, url));
+    EXPECT_FALSE(p->CanCopyIntoFileSystemFile(kRendererID, url));
+    EXPECT_FALSE(p->CanDeleteFileSystemFile(kRendererID, url));
+  }",NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.52 comm=0.97
+test_n570,C_false_positive,clean,"const Extension* ExtensionRegistry::GetExtensionById(const std::string& id,
+                                                     int include_mask) const {
+  std::string lowercase_id = base::StringToLowerASCII(id);
+  if (include_mask & ENABLED) {
+    const Extension* extension = enabled_extensions_.GetByID(lowercase_id);
+    if (extension)
+      return extension;
+  }
+  if (include_mask & DISABLED) {
+    const Extension* extension = disabled_extensions_.GetByID(lowercase_id);
+    if (extension)
+      return extension;
+  }
+  if (include_mask & TERMINATED) {
+    const Extension* extension = terminated_extensions_.GetByID(lowercase_id);
+    if (extension)
+      return extension;
+  }
+  if (include_mask & BLACKLISTED) {
+    const Extension* extension = blacklisted_extensions_.GetByID(lowercase_id);
+    if (extension)
+      return extension;
+  }
+  if (include_mask & BLOCKED) {
+    const Extension* extension = blocked_extensions_.GetByID(lowercase_id);
+    if (extension)
+      return extension;
+  }
+   return NULL;
+ }
+
+",,"I found security vulnerability in the following lines:
+                                                     int include_mask) const {
+  std::string lowercase_id = base::StringToLowerASCII(id);
+  if (include_mask & ENABLED) {
+    const Extension* extension = enabled_extensions_.GetByID(lowercase_id);
+    if (extension)
+      return extension;
+  }
+  if (include_mask & DISABLED) {
+    const Extension* extension = disabled_extensions_.GetByID(lowercase_id);
+    if (extension)
+      return extension;
+  }
+  if (include_mask & TERMINATED) {
+    const Extension* extension = terminated_extensions_.GetByID(lowercase_id);
+    if (extension)
+      return extension;
+  }
+  if (include_mask & BLACKLISTED) {
+    const Extension* extension = blacklisted_extensions_.GetByID(lowercase_id);
+    if (extension)
+      return extension;
+  }
+  if (include_mask & BLOCKED) {
+    const Extension* extension = blocked_extensions_.GetByID(lowercase_id);
+    if (extension)
+      return extension;
+  }",NA,NA,NA,Y,N,annotator A (raw); P(chosen letter): pred=0.58 comm=0.98
+test_p530,V_detected_not_exact,vulnerable,"ChromeGeolocationPermissionContext::ChromeGeolocationPermissionContext(
+    Profile* profile)
+    : profile_(profile),
+      ALLOW_THIS_IN_INITIALIZER_LIST(geolocation_infobar_queue_controller_(
+          new GeolocationInfoBarQueueController(
+              base::Bind(
+                  &ChromeGeolocationPermissionContext::NotifyPermissionSet,
+                 this),
+              profile))) {
+ }
+
+","this),","I found security vulnerability in the following lines:
+    Profile* profile)
+    : profile_(profile),
+      ALLOW_THIS_IN_INITIALIZER_LIST(geolocation_infobar_queue_controller_(
+          new GeolocationInfoBarQueueController(
+              base::Bind(
+                  &ChromeGeolocationPermissionContext::NotifyPermissionSet,
+                 this),
+              profile))) {",Y,N,N,Y,N,annotator A (raw); P(chosen letter): gold=0.58 fix_=0.71 othe=0.77 pred=0.62 comm=0.94
